@@ -1705,6 +1705,7 @@ MonoBehaviour:
   scriptableInstallers: []
   sceneInstallers:
   - {fileID: 1160488039043802964}
+  - {fileID: 951191633192357580}
   onlySelectedGizmos: 0
   onlyEditModeGizmos: 0
   autoCompile: 0
@@ -1724,7 +1725,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.ZombieInstaller
   _rigidbody: {fileID: 8179233504444308434}
-  _rigidBodyMoveInstaller:
+  _moveInstaller:
     _moveSpeed: 1
     _moveDuration:
       value: 0.2
@@ -1733,7 +1734,6 @@ MonoBehaviour:
   _healthInstaller:
     _maxHealth: 1
     _hitCollider: {fileID: 1842272872912051803}
-  _viewInstaller: {fileID: 951191633192357580}
   _attackDistance: 1
   _weapon: {fileID: 8335548358875968425}
 --- !u!114 &951191633192357580

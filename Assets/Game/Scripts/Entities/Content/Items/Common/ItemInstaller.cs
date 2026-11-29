@@ -25,29 +25,27 @@ namespace Game
         
         public override void Install(IGameEntity item)
         {
+            item.AddPickupTag();
             item.AddTrigger(_trigger);
             item.AddVFX(_vfx);
             item.AddSFX(_sfx);
             item.AddAmount(_amount);
             
             item.AddPickupRequest(new Request<IGameEntity>());
-            item.AddPickupCondition(new AndExpression<IGameEntity>());
-            item.AddPickupAction(new CompositeAction<IGameEntity>());
-            item.AddPickupEvent(new Event<IGameEntity>());
+            item.AddPickupCommand(new Command<IGameEntity>());
             
-            item.GetPickupEvent().Subscribe(_ 
+            item.GetPickupCommand().Subscribe(_ 
                 => AudioSource.PlayClipAtPoint(item.GetSFX().clip, transform.position)).AddTo(_disposables);
             
-            item.GetPickupEvent().Subscribe(_ 
+            item.GetPickupCommand().Subscribe(_ 
                 => { var vfx = Instantiate(item.GetVFX(),
                     new Vector3(transform.position.x, transform.position.y + 1, transform.position.z), transform.rotation);
                 vfx.Play();}).AddTo(_disposables);
             
-            item.GetPickupEvent().Subscribe(_ 
+            item.GetPickupCommand().Subscribe(_ 
                 => {gameObject.GetComponent<Collider>().enabled = false; 
                 SceneEntity.Destroy(item, 0.3f);}).AddTo(_disposables);
             
-            item.AddBehaviour<ItemTriggerBehaviour>();
             item.AddBehaviour<ItemPickupBehaviour>();
         }
         

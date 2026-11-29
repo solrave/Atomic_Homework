@@ -11,7 +11,7 @@ namespace Game
         private Rigidbody _rigidbody;
         
         [SerializeField] 
-        private MoveInstaller _rigidBodyMoveInstaller;
+        private MoveInstaller _moveInstaller;
         
         [SerializeField] 
         private RotationInstaller _rotationInstaller;
@@ -21,33 +21,38 @@ namespace Game
         [Header("====================================")]
         
         [SerializeField]
-        private ViewInstaller _viewInstaller;
-
-        [SerializeField]
         private float _attackDistance;
         
         [SerializeField]
         private GameEntity _weapon;
         
+        private readonly AttackInstaller _attackInstaller = new();
+        
         public override void Install(IGameEntity zombie)
         {
             zombie.AddEnemyTag();
-            zombie.AddWeapon(new Variable<IGameEntity>(_weapon));
-           _weapon.WhenInstall(() => _weapon.GetAttackCondition().Add(zombie, zombie.IsAliveTarget));
-            
             zombie.AddRigidbody(_rigidbody);
-            _rigidBodyMoveInstaller.Install(zombie);
-            _rotationInstaller.Install(zombie);
-            _healthInstaller.Install(zombie);
-            _viewInstaller.Install(zombie);
-            
             zombie.AddTarget(new Variable<IGameEntity>());
             zombie.AddAttackDistance(_attackDistance);
+
+            zombie.AddWeapon(new Variable<IGameEntity>(_weapon));
+           _weapon.WhenInstall(() => _weapon.GetAttackCommand()
+               .AddCondition(_ => zombie.IsAliveTarget()));
+           
+            _moveInstaller.Install(zombie);
+            _rotationInstaller.Install(zombie);
+            _healthInstaller.Install(zombie);
+            _attackInstaller.Install(zombie);
+            
+            zombie.GetMoveCommand()
+                .AddCondition((_, _) => zombie.HasAliveTag())
+                .AddAction(zombie.MoveStep);
+
+            zombie.GetAttackCommand()
+                .AddCondition(_ => zombie.HasAliveTag())
+                .AddAction(direction => zombie.GetWeapon().Value.GetAttackRequest().Invoke(direction));
             
             zombie.AddBehaviour<ZombieAIBehaviour>();
-            
-            zombie.GetMoveAction().Add(zombie.RigidbodyMoveStep);
-            zombie.GetMoveCondition().Add(_ => zombie.HasAliveTag() && zombie.HasMoveableTag());
         }
     }
 }

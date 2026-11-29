@@ -15,13 +15,16 @@ namespace Game
         private IEvent<Vector3> _moveEvent;
         private Subscription<Vector3> _subscription;
         private Vector3 _local;
+        private DisposableComposite _disposeBag = new();
 
         public void Init(IGameEntity character)
         {
             _animator = character.GetAnimator();
             _rigidbody = character.GetRigidbody();
-            _moveEvent = character.GetMoveEvent();
-            _subscription = _moveEvent.Subscribe(this.OnMove);
+            
+          character.GetMoveCommand().Subscribe((direction,_) => this.OnMove(direction))
+              .AddTo(_disposeBag);
+          
             _animator.SetBool(IsAiming, true);
         }
 

@@ -11,7 +11,7 @@ namespace Game
         private Rigidbody _rigidbody;
         
         [SerializeField] 
-        private MoveInstaller _rigidBodyMoveInstaller;
+        private MoveInstaller _moveInstaller;
         
         [SerializeField] 
         private TriggerEvents _trigger;
@@ -35,7 +35,7 @@ namespace Game
         public override void Install(IGameEntity bullet)
         {
             bullet.AddRigidbody(_rigidbody);
-            _rigidBodyMoveInstaller.Install(bullet);
+            _moveInstaller.Install(bullet);
             
             bullet.AddLifeTime(_lifeTime);
             bullet.AddDamage(new Variable<int>(_damage));
@@ -43,9 +43,11 @@ namespace Game
             bullet.AddSphereCastRadius(_sphereCastRadius);
             bullet.AddLayerMask(_layerMask);
             bullet.AddDespawnEvent(new Event());
-            
-            bullet.GetMoveAction().Add(bullet.CheckHit);
-            bullet.GetMoveAction().Add(bullet.RigidbodyMoveStep);
+
+            bullet.GetMoveCommand()
+                .AddAction(bullet.CheckHit)
+                .AddAction(bullet.MoveStep);
+           
             bullet.WhenFixedTick(_ => bullet.GetMoveRequest().Invoke(bullet.GetRigidbody().rotation * Vector3.forward));
             
             bullet.AddBehaviour<BulletLifeTimeBehaviour>();

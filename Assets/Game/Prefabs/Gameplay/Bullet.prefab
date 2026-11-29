@@ -155,8 +155,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Entities.Bullet.BulletInstaller
   _rigidbody: {fileID: 2293162354956507346}
-  _rigidBodyMoveInstaller:
-    _moveSpeed: 10
+  _moveInstaller:
+    _moveSpeed: 40
     _moveDuration:
       value: 0.2
   _trigger: {fileID: -4591464868371161562}

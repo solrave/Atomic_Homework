@@ -1,7 +1,4 @@
-﻿using Atomic.Elements;
-using Atomic.Entities;
-
-namespace Game
+﻿namespace Game
 {
     public class AmmoItemInstaller : ItemInstaller
     {
@@ -9,8 +6,11 @@ namespace Game
         {
             base.Install(ammo);
 
-            ammo.GetPickupAction().Add(player => player.PickAmmo(ammo.GetAmount()));
-            ammo.GetPickupCondition().Add(player => player.GetWeapon().Value.HasAmmo());
+            ammo.GetPickupCommand()
+                .AddCondition(player => player.GetWeapon().Value.HasAmmo());
+            
+            ammo.GetPickupCommand()
+                .AddAction(player => player.PickAmmo(ammo.GetAmount()));
         }
     }
 }

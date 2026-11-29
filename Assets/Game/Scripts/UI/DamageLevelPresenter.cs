@@ -13,7 +13,7 @@ namespace Game.UI
         {
             _player = GameContext.Instance.GetPlayer();
             _damageLevelView = gameUI.GetDamageLevelView();
-            _player.GetTakeDamageEvent().Subscribe(this.DisplayDamage).AddTo(_disposeBag);
+            _player.GetTakeDamageCommand().Subscribe(this.DisplayDamage).AddTo(_disposeBag);
         }
 
         public void Dispose(IGameUI entity)

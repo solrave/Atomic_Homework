@@ -22,17 +22,17 @@ namespace Game
             entity.AddCurrentHealth(new ReactiveVariable<float>(_maxHealth));
             entity.AddHitCollider(_hitCollider);
             
+            entity.AddTakeDamageRequest(new Request<float>());
+            entity.AddTakeDamageCommand(new Command<float>());
+            
+            entity.GetTakeDamageCommand()
+                .AddCondition(_ => entity.HasDamageableTag())
+                .AddCondition(_ => entity.HasAliveTag())
+                .AddCondition(damage => damage > 0)
+                .AddAction(entity.TakeDamage);
+            
             entity.AddBehaviour<TakeDamageBehaviour>();
             entity.AddBehaviour<DeathBehaviour>();
-            
-            entity.AddTakeDamageRequest(new Request<float>());
-            entity.AddTakeDamageCondition(new AndExpression<float>());
-            entity.AddTakeDamageAction(new CompositeAction<float>(entity.TakeDamage));
-            entity.AddTakeDamageEvent(new Event<float>());
-            
-            entity.GetTakeDamageCondition().Add(_ => entity.HasDamageableTag());
-            entity.GetTakeDamageCondition().Add(_ => entity.HasAliveTag());
-            entity.GetTakeDamageCondition().Add(damage => damage > 0);
         }
     }
 }

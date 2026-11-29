@@ -1,18 +1,14 @@
-﻿using Atomic.Entities;
-using UnityEngine;
+﻿using UnityEngine;
 
-namespace Game
+namespace Game.UI
 {
-    public class CharacterInputController : MonoBehaviour
+    public class CharacterMoveController : MonoBehaviour
     {
         [SerializeField] 
         private Camera _camera;
         
         [SerializeField]
         private GameEntity _character;
-
-        [SerializeField]
-        private GameEntity _weapon;
 
         private Plane _floor;
 
@@ -57,9 +53,6 @@ namespace Game
             
             if (Input.GetKeyDown(KeyCode.H)) //Damage
                 _character.GetTakeDamageRequest().Invoke(1);
-            
-            if (Input.GetKeyDown(KeyCode.Space)) //Fire
-                _weapon.GetAttackRequest().Invoke(_character.GetLookDirection().Value);
             
             _character.GetMoveRequest().Invoke(moveDirection.normalized);
         }

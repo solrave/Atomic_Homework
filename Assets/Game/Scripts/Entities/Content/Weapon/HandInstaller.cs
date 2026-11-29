@@ -32,12 +32,12 @@ namespace Game
            hand.AddTrigger(_trigger);
            hand.AddDamage(new Variable<int>(_damage));
            
-           hand.AddBehaviour(new HandAttackBehaviour(_hitDelay));
-           
-           hand.GetAttackCondition().Add(() => _cooldown.IsCompleted());
-           
-           hand.GetAttackAction().Add(_ => _cooldown.ResetTime());
-           hand.GetAttackAction().Add(_ => _hitDelay.Start());
+           hand.AddBehaviour(new HandAttackDelay(_hitDelay));
+
+           hand.GetAttackCommand()
+               .AddCondition(_ => _cooldown.IsCompleted())
+               .AddAction(_ => _cooldown.ResetTime())
+               .AddAction(_ => _hitDelay.Start());
            
            hand.WhenTick(_cooldown.Tick);
            hand.WhenTick(_hitDelay.Tick);

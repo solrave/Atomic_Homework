@@ -20,28 +20,31 @@ namespace Game
         private HealthInstaller _healthInstaller;
         [Header("====================================")]
         
-
-        [SerializeField]
-        private ViewInstaller _viewInstaller;
-
         [SerializeField]
         private GameEntity _weapon;
+
+        [SerializeField] 
+        private TriggerEvents _pickupTrigger;
         
         public override void Install(IGameEntity character)
         {
            character.AddPlayerTag();
-           character.AddWeapon(new Variable<IGameEntity>(_weapon));
-           _weapon.WhenInstall(() => _weapon.GetAttackCondition().Add(character, character.IsAliveTarget));
-           
            character.AddRigidbody(_rigidbody);
+           character.AddTrigger(_pickupTrigger);
+           character.AddWeapon(new Variable<IGameEntity>(_weapon));
+           _weapon.WhenInstall(() => _weapon.GetAttackCommand()
+               .AddCondition(_ => character.IsAliveTarget()));
+           
            _moveInstaller.Install(character);
            _rotationInstaller.Install(character);
            _healthInstaller.Install(character);
-           _viewInstaller.Install(character);
+           
+           character.GetMoveCommand()
+               .AddCondition((_, _) => character.HasAliveTag())
+               .AddAction(character.MoveStep);
            
            character.AddBehaviour<CharacterFeetAnimBehaviour>();
-           character.GetMoveAction().Add(character.RigidbodyMoveStep);
-           character.GetMoveCondition().Add(_ => character.HasAliveTag());
+           character.AddBehaviour<PickupBehaviour>();
         }
     }
 }

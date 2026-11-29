@@ -30,7 +30,7 @@ namespace Game
             else
             {
                 zombie.SetLookDirection(flatDirection.normalized);
-                zombie.GetWeapon().Value.GetAttackRequest().Invoke(zombie.GetLookDirection().Value);
+                zombie.GetAttackRequest().Invoke(zombie.GetLookDirection().Value);
             }
         }
     }

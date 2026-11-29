@@ -14,7 +14,6 @@ namespace Game
             var maxHealth = player.GetMaxHealth().Value;
             var currentHealth =  player.GetCurrentHealth().Value;
             player.GetCurrentHealth().Value = Mathf.Min(currentHealth + points, maxHealth);
-            Debug.Log($"CurrentHealth {player.GetCurrentHealth().Value}");
         }   
     }
 }

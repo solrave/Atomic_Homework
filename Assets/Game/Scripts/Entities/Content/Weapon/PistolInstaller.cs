@@ -25,18 +25,18 @@ namespace Game
            _attackInstaller.Install(pistol);
 
            pistol.AddAmmo(new ReactiveVariable<float>(_ammo));
-           
-           pistol.GetAttackCondition().Add(() => pistol.GetAmmo().Value > 0);
-           pistol.GetAttackCondition().Add(_cooldown.IsCompleted);
-           
-           pistol.GetAttackAction().Add(_ => pistol.GetAmmo().Value--);
-           pistol.GetAttackAction().Add(_ => _cooldown.ResetTime());
-           pistol.GetAttackAction().Add(look =>
-           {
-               var bullet = GameContext.Instance.GetBulletPool().Rent();
-               bullet.GetRigidbody().position = _firePoint.position;
-               bullet.GetRigidbody().rotation = Quaternion.LookRotation(look).WithRandomSpread(_spreadAngle);
-           });
+
+           pistol.GetAttackCommand()
+               .AddCondition(_ => pistol.GetAmmo().Value > 0)
+               .AddCondition(_ => _cooldown.IsCompleted())
+               .AddAction(_ => pistol.GetAmmo().Value--)
+               .AddAction(_ => _cooldown.ResetTime())
+               .AddAction(look =>
+               {
+                   var bullet = GameContext.Instance.GetBulletPool().Rent();
+                   bullet.GetRigidbody().position = _firePoint.position;
+                   bullet.GetRigidbody().rotation = Quaternion.LookRotation(look).WithRandomSpread(_spreadAngle);
+               });
            
            pistol.WhenTick(_cooldown.Tick);
         }

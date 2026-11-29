@@ -28,10 +28,10 @@ namespace Game
                     _animator.SetBool(Death, true);}).AddTo(_disposables);
             
             entity.GetWeapon().Value.WhenInit(()
-                => entity.GetWeapon().Value.GetAttackEvent().Subscribe(()
+                => entity.GetWeapon().Value.GetAttackCommand().Subscribe(_
                     => entity.GetAnimator().SetTrigger(Attack))).AddTo(_disposables);
             
-            entity.GetTakeDamageEvent().Subscribe(_ 
+            entity.GetTakeDamageCommand().Subscribe(_ 
                 => _animator.SetTrigger(TakeDamage)).AddTo(_disposables);
         }
 

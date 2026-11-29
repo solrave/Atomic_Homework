@@ -1,7 +1,4 @@
-﻿using Atomic.Elements;
-using Atomic.Entities;
-
-namespace Game
+﻿namespace Game
 {
     public class HealthItemInstaller : ItemInstaller
     {
@@ -9,8 +6,10 @@ namespace Game
         {
             base.Install(health);
 
-            health.GetPickupAction().Add(player => player.PickHealth(health.GetAmount()));
-            health.GetPickupCondition().Add(player => player.CanHeal());
+            health.GetPickupCommand().AddCondition(player => player.CanHeal());
+            
+            health.GetPickupCommand()
+                .AddAction(player => player.PickHealth(health.GetAmount()));
         }
     }
 }

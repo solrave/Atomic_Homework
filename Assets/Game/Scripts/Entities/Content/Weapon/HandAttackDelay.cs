@@ -1,13 +1,12 @@
 ﻿using Atomic.Elements;
-using Atomic.Entities;
 
 namespace Game
 {
-    public class HandAttackBehaviour : IGameEntityInit, IGameEntityDispose
+    public class HandAttackDelay : IGameEntityInit, IGameEntityDispose
     {
         private DownTimer _hitDelay;
 
-        public HandAttackBehaviour(DownTimer hitDelay)
+        public HandAttackDelay(DownTimer hitDelay)
         {
             _hitDelay = hitDelay;
         }

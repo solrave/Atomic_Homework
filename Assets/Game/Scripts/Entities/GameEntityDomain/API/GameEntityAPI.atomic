@@ -1,6 +1,6 @@
 ﻿namespace: Game
 className: GameEntityAPI
-directory: Assets/Game/Scripts/Entities/Domain/API/
+directory: Assets/Game/Scripts/Entities/GameEntityDomain/API/
 aggressiveInlining: true
 unsafe: false
 entityType: IGameEntity
@@ -19,6 +19,7 @@ tags:
     -Damageable
     -Alive
     -Enemy
+    -Pickup
 
 values:
 # Animator
@@ -26,9 +27,7 @@ values:
     
 # Movement
     -MoveRequest : IRequest<Vector3>
-    -MoveCondition : IExpression<Vector3, bool>
-    -MoveAction : ICompositeAction<Vector3, float>
-    -MoveEvent : IEvent<Vector3>
+    -MoveCommand : ICommand<Vector3, float>
     
     -LookDirection : ReactiveVector3
     -MoveSpeed : IVariable<float>
@@ -48,17 +47,13 @@ values:
      
 # Damage
      -TakeDamageRequest : IRequest<float>
-     -TakeDamageCondition : IExpression<float, bool>
-     -TakeDamageAction : ICompositeAction<float>
-     -TakeDamageEvent : IEvent<float>
+     -TakeDamageCommand : ICommand<float>
      
      -Damage : IVariable<int>
      
 # Attack
     -AttackRequest : IRequest<Vector3>
-    -AttackCondition : IExpression<bool>
-    -AttackAction : ICompositeAction<Vector3>
-    -AttackEvent : IEvent
+    -AttackCommand : ICommand<Vector3>
     
 # Weapon
     -Weapon : IVariable<IGameEntity>
@@ -80,6 +75,8 @@ values:
 
 #Item
     -PickupRequest : IRequest<IGameEntity>
+    -PickupCommand : ICommand<IGameEntity>
+    
     -PickupCondition : AndExpression<IGameEntity>
     -PickupAction : ICompositeAction<IGameEntity>
     -PickupEvent : IEvent<IGameEntity>

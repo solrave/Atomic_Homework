@@ -22,13 +22,12 @@ namespace Game
             entity.AddMoveTime(new Variable<float>(-_moveDuration));
             entity.AddMoveSpeed(new Variable<float>(_moveSpeed));
             
-            entity.AddBehaviour<MoveBehaviour>();
             entity.AddMoveRequest(new Request<Vector3>());
-            entity.AddMoveCondition(new AndExpression<Vector3>());
-            entity.AddMoveAction(new CompositeAction<Vector3, float>());
-            entity.AddMoveEvent(new Event<Vector3>());
-            
-            entity.GetMoveCondition().Add(_ => entity.HasMoveableTag());
+            entity.AddMoveCommand(new Command<Vector3, float>());
+            entity.GetMoveCommand()
+                .AddCondition((moveDirection, _) => moveDirection != Vector3.zero)
+                .AddAction((_, _) => entity.GetMoveTime().Value = Time.time);
+            entity.AddBehaviour<MoveBehaviour>();
         }
     }
 }

@@ -5,7 +5,7 @@ namespace Game
 {
     public static class MoveUseCase
     {
-        public static void RigidbodyMoveStep(this IGameEntity entity, Vector3 direction, float deltaTime)
+        public static void MoveStep(this IGameEntity entity, Vector3 direction, float deltaTime)
         {
             entity.RigidbodyMoveStep(direction, entity.GetRigidbody(),
                 entity.GetMoveSpeed().Value, deltaTime);

@@ -28,13 +28,12 @@ namespace Game
 		public static readonly int Damageable;
 		public static readonly int Alive;
 		public static readonly int Enemy;
+		public static readonly int Pickup;
 
 		///Values
 		public static readonly int Animator; // Animator
 		public static readonly int MoveRequest; // IRequest<Vector3>
-		public static readonly int MoveCondition; // IExpression<Vector3,bool>
-		public static readonly int MoveAction; // ICompositeAction<Vector3,float>
-		public static readonly int MoveEvent; // IEvent<Vector3>
+		public static readonly int MoveCommand; // ICommand<Vector3,float>
 		public static readonly int LookDirection; // ReactiveVector3
 		public static readonly int MoveSpeed; // IVariable<float>
 		public static readonly int RotationSpeed; // IVariable<float>
@@ -45,14 +44,10 @@ namespace Game
 		public static readonly int MaxHealth; // IValue<float>
 		public static readonly int HitCollider; // Collider
 		public static readonly int TakeDamageRequest; // IRequest<float>
-		public static readonly int TakeDamageCondition; // IExpression<float,bool>
-		public static readonly int TakeDamageAction; // ICompositeAction<float>
-		public static readonly int TakeDamageEvent; // IEvent<float>
+		public static readonly int TakeDamageCommand; // ICommand<float>
 		public static readonly int Damage; // IVariable<int>
 		public static readonly int AttackRequest; // IRequest<Vector3>
-		public static readonly int AttackCondition; // IExpression<bool>
-		public static readonly int AttackAction; // ICompositeAction<Vector3>
-		public static readonly int AttackEvent; // IEvent
+		public static readonly int AttackCommand; // ICommand<Vector3>
 		public static readonly int Weapon; // IVariable<IGameEntity>
 		public static readonly int Ammo; // IReactiveVariable<float>
 		public static readonly int LifeTime; // DownTimer
@@ -64,6 +59,7 @@ namespace Game
 		public static readonly int Target; // IVariable<IGameEntity>
 		public static readonly int AttackDistance; // Const<float>
 		public static readonly int PickupRequest; // IRequest<IGameEntity>
+		public static readonly int PickupCommand; // ICommand<IGameEntity>
 		public static readonly int PickupCondition; // AndExpression<IGameEntity>
 		public static readonly int PickupAction; // ICompositeAction<IGameEntity>
 		public static readonly int PickupEvent; // IEvent<IGameEntity>
@@ -79,13 +75,12 @@ namespace Game
 			Damageable = NameToId(nameof(Damageable));
 			Alive = NameToId(nameof(Alive));
 			Enemy = NameToId(nameof(Enemy));
+			Pickup = NameToId(nameof(Pickup));
 
 			//Values
 			Animator = NameToId(nameof(Animator));
 			MoveRequest = NameToId(nameof(MoveRequest));
-			MoveCondition = NameToId(nameof(MoveCondition));
-			MoveAction = NameToId(nameof(MoveAction));
-			MoveEvent = NameToId(nameof(MoveEvent));
+			MoveCommand = NameToId(nameof(MoveCommand));
 			LookDirection = NameToId(nameof(LookDirection));
 			MoveSpeed = NameToId(nameof(MoveSpeed));
 			RotationSpeed = NameToId(nameof(RotationSpeed));
@@ -96,14 +91,10 @@ namespace Game
 			MaxHealth = NameToId(nameof(MaxHealth));
 			HitCollider = NameToId(nameof(HitCollider));
 			TakeDamageRequest = NameToId(nameof(TakeDamageRequest));
-			TakeDamageCondition = NameToId(nameof(TakeDamageCondition));
-			TakeDamageAction = NameToId(nameof(TakeDamageAction));
-			TakeDamageEvent = NameToId(nameof(TakeDamageEvent));
+			TakeDamageCommand = NameToId(nameof(TakeDamageCommand));
 			Damage = NameToId(nameof(Damage));
 			AttackRequest = NameToId(nameof(AttackRequest));
-			AttackCondition = NameToId(nameof(AttackCondition));
-			AttackAction = NameToId(nameof(AttackAction));
-			AttackEvent = NameToId(nameof(AttackEvent));
+			AttackCommand = NameToId(nameof(AttackCommand));
 			Weapon = NameToId(nameof(Weapon));
 			Ammo = NameToId(nameof(Ammo));
 			LifeTime = NameToId(nameof(LifeTime));
@@ -115,6 +106,7 @@ namespace Game
 			Target = NameToId(nameof(Target));
 			AttackDistance = NameToId(nameof(AttackDistance));
 			PickupRequest = NameToId(nameof(PickupRequest));
+			PickupCommand = NameToId(nameof(PickupCommand));
 			PickupCondition = NameToId(nameof(PickupCondition));
 			PickupAction = NameToId(nameof(PickupAction));
 			PickupEvent = NameToId(nameof(PickupEvent));
@@ -191,6 +183,19 @@ namespace Game
 
 		#endregion
 
+		#region Pickup
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool HasPickupTag(this IGameEntity entity) => entity.HasTag(Pickup);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool AddPickupTag(this IGameEntity entity) => entity.AddTag(Pickup);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool DelPickupTag(this IGameEntity entity) => entity.DelTag(Pickup);
+
+		#endregion
+
 
 		///Value Extensions
 
@@ -238,69 +243,25 @@ namespace Game
 
 		#endregion
 
-		#region MoveCondition
+		#region MoveCommand
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static IExpression<Vector3,bool> GetMoveCondition(this IGameEntity entity) => entity.GetValue<IExpression<Vector3,bool>>(MoveCondition);
+		public static ICommand<Vector3,float> GetMoveCommand(this IGameEntity entity) => entity.GetValue<ICommand<Vector3,float>>(MoveCommand);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool TryGetMoveCondition(this IGameEntity entity, out IExpression<Vector3,bool> value) => entity.TryGetValue(MoveCondition, out value);
+		public static bool TryGetMoveCommand(this IGameEntity entity, out ICommand<Vector3,float> value) => entity.TryGetValue(MoveCommand, out value);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void AddMoveCondition(this IGameEntity entity, IExpression<Vector3,bool> value) => entity.AddValue(MoveCondition, value);
+		public static void AddMoveCommand(this IGameEntity entity, ICommand<Vector3,float> value) => entity.AddValue(MoveCommand, value);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool HasMoveCondition(this IGameEntity entity) => entity.HasValue(MoveCondition);
+		public static bool HasMoveCommand(this IGameEntity entity) => entity.HasValue(MoveCommand);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool DelMoveCondition(this IGameEntity entity) => entity.DelValue(MoveCondition);
+		public static bool DelMoveCommand(this IGameEntity entity) => entity.DelValue(MoveCommand);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void SetMoveCondition(this IGameEntity entity, IExpression<Vector3,bool> value) => entity.SetValue(MoveCondition, value);
-
-		#endregion
-
-		#region MoveAction
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static ICompositeAction<Vector3,float> GetMoveAction(this IGameEntity entity) => entity.GetValue<ICompositeAction<Vector3,float>>(MoveAction);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool TryGetMoveAction(this IGameEntity entity, out ICompositeAction<Vector3,float> value) => entity.TryGetValue(MoveAction, out value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void AddMoveAction(this IGameEntity entity, ICompositeAction<Vector3,float> value) => entity.AddValue(MoveAction, value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool HasMoveAction(this IGameEntity entity) => entity.HasValue(MoveAction);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool DelMoveAction(this IGameEntity entity) => entity.DelValue(MoveAction);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void SetMoveAction(this IGameEntity entity, ICompositeAction<Vector3,float> value) => entity.SetValue(MoveAction, value);
-
-		#endregion
-
-		#region MoveEvent
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static IEvent<Vector3> GetMoveEvent(this IGameEntity entity) => entity.GetValue<IEvent<Vector3>>(MoveEvent);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool TryGetMoveEvent(this IGameEntity entity, out IEvent<Vector3> value) => entity.TryGetValue(MoveEvent, out value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void AddMoveEvent(this IGameEntity entity, IEvent<Vector3> value) => entity.AddValue(MoveEvent, value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool HasMoveEvent(this IGameEntity entity) => entity.HasValue(MoveEvent);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool DelMoveEvent(this IGameEntity entity) => entity.DelValue(MoveEvent);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void SetMoveEvent(this IGameEntity entity, IEvent<Vector3> value) => entity.SetValue(MoveEvent, value);
+		public static void SetMoveCommand(this IGameEntity entity, ICommand<Vector3,float> value) => entity.SetValue(MoveCommand, value);
 
 		#endregion
 
@@ -524,69 +485,25 @@ namespace Game
 
 		#endregion
 
-		#region TakeDamageCondition
+		#region TakeDamageCommand
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static IExpression<float,bool> GetTakeDamageCondition(this IGameEntity entity) => entity.GetValue<IExpression<float,bool>>(TakeDamageCondition);
+		public static ICommand<float> GetTakeDamageCommand(this IGameEntity entity) => entity.GetValue<ICommand<float>>(TakeDamageCommand);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool TryGetTakeDamageCondition(this IGameEntity entity, out IExpression<float,bool> value) => entity.TryGetValue(TakeDamageCondition, out value);
+		public static bool TryGetTakeDamageCommand(this IGameEntity entity, out ICommand<float> value) => entity.TryGetValue(TakeDamageCommand, out value);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void AddTakeDamageCondition(this IGameEntity entity, IExpression<float,bool> value) => entity.AddValue(TakeDamageCondition, value);
+		public static void AddTakeDamageCommand(this IGameEntity entity, ICommand<float> value) => entity.AddValue(TakeDamageCommand, value);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool HasTakeDamageCondition(this IGameEntity entity) => entity.HasValue(TakeDamageCondition);
+		public static bool HasTakeDamageCommand(this IGameEntity entity) => entity.HasValue(TakeDamageCommand);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool DelTakeDamageCondition(this IGameEntity entity) => entity.DelValue(TakeDamageCondition);
+		public static bool DelTakeDamageCommand(this IGameEntity entity) => entity.DelValue(TakeDamageCommand);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void SetTakeDamageCondition(this IGameEntity entity, IExpression<float,bool> value) => entity.SetValue(TakeDamageCondition, value);
-
-		#endregion
-
-		#region TakeDamageAction
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static ICompositeAction<float> GetTakeDamageAction(this IGameEntity entity) => entity.GetValue<ICompositeAction<float>>(TakeDamageAction);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool TryGetTakeDamageAction(this IGameEntity entity, out ICompositeAction<float> value) => entity.TryGetValue(TakeDamageAction, out value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void AddTakeDamageAction(this IGameEntity entity, ICompositeAction<float> value) => entity.AddValue(TakeDamageAction, value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool HasTakeDamageAction(this IGameEntity entity) => entity.HasValue(TakeDamageAction);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool DelTakeDamageAction(this IGameEntity entity) => entity.DelValue(TakeDamageAction);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void SetTakeDamageAction(this IGameEntity entity, ICompositeAction<float> value) => entity.SetValue(TakeDamageAction, value);
-
-		#endregion
-
-		#region TakeDamageEvent
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static IEvent<float> GetTakeDamageEvent(this IGameEntity entity) => entity.GetValue<IEvent<float>>(TakeDamageEvent);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool TryGetTakeDamageEvent(this IGameEntity entity, out IEvent<float> value) => entity.TryGetValue(TakeDamageEvent, out value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void AddTakeDamageEvent(this IGameEntity entity, IEvent<float> value) => entity.AddValue(TakeDamageEvent, value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool HasTakeDamageEvent(this IGameEntity entity) => entity.HasValue(TakeDamageEvent);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool DelTakeDamageEvent(this IGameEntity entity) => entity.DelValue(TakeDamageEvent);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void SetTakeDamageEvent(this IGameEntity entity, IEvent<float> value) => entity.SetValue(TakeDamageEvent, value);
+		public static void SetTakeDamageCommand(this IGameEntity entity, ICommand<float> value) => entity.SetValue(TakeDamageCommand, value);
 
 		#endregion
 
@@ -634,69 +551,25 @@ namespace Game
 
 		#endregion
 
-		#region AttackCondition
+		#region AttackCommand
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static IExpression<bool> GetAttackCondition(this IGameEntity entity) => entity.GetValue<IExpression<bool>>(AttackCondition);
+		public static ICommand<Vector3> GetAttackCommand(this IGameEntity entity) => entity.GetValue<ICommand<Vector3>>(AttackCommand);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool TryGetAttackCondition(this IGameEntity entity, out IExpression<bool> value) => entity.TryGetValue(AttackCondition, out value);
+		public static bool TryGetAttackCommand(this IGameEntity entity, out ICommand<Vector3> value) => entity.TryGetValue(AttackCommand, out value);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void AddAttackCondition(this IGameEntity entity, IExpression<bool> value) => entity.AddValue(AttackCondition, value);
+		public static void AddAttackCommand(this IGameEntity entity, ICommand<Vector3> value) => entity.AddValue(AttackCommand, value);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool HasAttackCondition(this IGameEntity entity) => entity.HasValue(AttackCondition);
+		public static bool HasAttackCommand(this IGameEntity entity) => entity.HasValue(AttackCommand);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool DelAttackCondition(this IGameEntity entity) => entity.DelValue(AttackCondition);
+		public static bool DelAttackCommand(this IGameEntity entity) => entity.DelValue(AttackCommand);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void SetAttackCondition(this IGameEntity entity, IExpression<bool> value) => entity.SetValue(AttackCondition, value);
-
-		#endregion
-
-		#region AttackAction
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static ICompositeAction<Vector3> GetAttackAction(this IGameEntity entity) => entity.GetValue<ICompositeAction<Vector3>>(AttackAction);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool TryGetAttackAction(this IGameEntity entity, out ICompositeAction<Vector3> value) => entity.TryGetValue(AttackAction, out value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void AddAttackAction(this IGameEntity entity, ICompositeAction<Vector3> value) => entity.AddValue(AttackAction, value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool HasAttackAction(this IGameEntity entity) => entity.HasValue(AttackAction);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool DelAttackAction(this IGameEntity entity) => entity.DelValue(AttackAction);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void SetAttackAction(this IGameEntity entity, ICompositeAction<Vector3> value) => entity.SetValue(AttackAction, value);
-
-		#endregion
-
-		#region AttackEvent
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static IEvent GetAttackEvent(this IGameEntity entity) => entity.GetValue<IEvent>(AttackEvent);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool TryGetAttackEvent(this IGameEntity entity, out IEvent value) => entity.TryGetValue(AttackEvent, out value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void AddAttackEvent(this IGameEntity entity, IEvent value) => entity.AddValue(AttackEvent, value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool HasAttackEvent(this IGameEntity entity) => entity.HasValue(AttackEvent);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool DelAttackEvent(this IGameEntity entity) => entity.DelValue(AttackEvent);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void SetAttackEvent(this IGameEntity entity, IEvent value) => entity.SetValue(AttackEvent, value);
+		public static void SetAttackCommand(this IGameEntity entity, ICommand<Vector3> value) => entity.SetValue(AttackCommand, value);
 
 		#endregion
 
@@ -939,6 +812,28 @@ namespace Game
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void SetPickupRequest(this IGameEntity entity, IRequest<IGameEntity> value) => entity.SetValue(PickupRequest, value);
+
+		#endregion
+
+		#region PickupCommand
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static ICommand<IGameEntity> GetPickupCommand(this IGameEntity entity) => entity.GetValue<ICommand<IGameEntity>>(PickupCommand);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool TryGetPickupCommand(this IGameEntity entity, out ICommand<IGameEntity> value) => entity.TryGetValue(PickupCommand, out value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void AddPickupCommand(this IGameEntity entity, ICommand<IGameEntity> value) => entity.AddValue(PickupCommand, value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool HasPickupCommand(this IGameEntity entity) => entity.HasValue(PickupCommand);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool DelPickupCommand(this IGameEntity entity) => entity.DelValue(PickupCommand);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void SetPickupCommand(this IGameEntity entity, ICommand<IGameEntity> value) => entity.SetValue(PickupCommand, value);
 
 		#endregion
 
