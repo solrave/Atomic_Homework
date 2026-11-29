@@ -8,10 +8,10 @@ namespace Game
     public class BulletInstaller : GameEntityInstaller
     {
         [SerializeField]
-        private RigidbodyInstaller _rigidBodyInstaller;
+        private Rigidbody _rigidbody;
         
         [SerializeField] 
-        private RigidbodyMoveInstaller _rigidBodyMoveInstaller;
+        private MoveInstaller _rigidBodyMoveInstaller;
         
         [SerializeField] 
         private TriggerEvents _trigger;
@@ -34,7 +34,7 @@ namespace Game
         
         public override void Install(IGameEntity bullet)
         {
-            _rigidBodyInstaller.Install(bullet);
+            bullet.AddRigidbody(_rigidbody);
             _rigidBodyMoveInstaller.Install(bullet);
             
             bullet.AddLifeTime(_lifeTime);

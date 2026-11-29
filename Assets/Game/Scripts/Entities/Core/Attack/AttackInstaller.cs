@@ -1,13 +1,14 @@
-﻿using Atomic.Elements;
+﻿using System;
+using Atomic.Elements;
 using Atomic.Entities;
 using UnityEngine;
 using Event = Atomic.Elements.Event;
 
 namespace Game
 {
-    public class AttackInstaller : GameEntityInstaller
+    public class AttackInstaller
     {
-        public override void Install(IGameEntity entity)
+        public void Install(IGameEntity entity)
         {
             entity.AddAttackRequest(new Request<Vector3>());
             entity.AddAttackCondition(new AndExpression());

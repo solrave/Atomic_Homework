@@ -1,13 +1,13 @@
 ﻿using Atomic.Elements;
 using Atomic.Entities;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Game
 {
     public class HandInstaller : GameEntityInstaller
     {
-        [SerializeField]
-        private AttackInstaller _attackInstaller;
+        private readonly AttackInstaller _attackInstaller = new();
         
         [SerializeField] 
         private TriggerEvents _trigger;
@@ -21,9 +21,13 @@ namespace Game
         [SerializeField] 
         private int _damage;
         
+        [SerializeField]
+        private SphereCastInstaller _sphereCastInstaller;
+        
         public override void Install(IGameEntity hand)
         {
            _attackInstaller.Install(hand);
+           _sphereCastInstaller.Install(hand);
 
            hand.AddTrigger(_trigger);
            hand.AddDamage(new Variable<int>(_damage));

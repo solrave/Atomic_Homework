@@ -1630,12 +1630,7 @@ GameObject:
   - component: {fileID: 8179233504444308434}
   - component: {fileID: 3959345528415330450}
   - component: {fileID: 1160488039043802964}
-  - component: {fileID: 7671649840590773694}
-  - component: {fileID: 5131648478634800681}
-  - component: {fileID: 5339537648890795828}
   - component: {fileID: 951191633192357580}
-  - component: {fileID: 4149041947374514220}
-  - component: {fileID: 6931966292994551947}
   m_Layer: 10
   m_Name: Enemy
   m_TagString: Enemy
@@ -1728,55 +1723,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fc86e67e7e74849ba752d628ef25b63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.ZombieInstaller
-  _rigidBodyInstaller: {fileID: 7671649840590773694}
-  _rigidBodyMoveInstaller: {fileID: 5131648478634800681}
-  _rotationInstaller: {fileID: 4149041947374514220}
-  _healthInstaller: {fileID: 5339537648890795828}
+  _rigidbody: {fileID: 8179233504444308434}
+  _rigidBodyMoveInstaller:
+    _moveSpeed: 1
+    _moveDuration:
+      value: 0.2
+  _rotationInstaller:
+    _rotationSpeed: 450
+  _healthInstaller:
+    _maxHealth: 1
+    _hitCollider: {fileID: 1842272872912051803}
   _viewInstaller: {fileID: 951191633192357580}
   _attackDistance: 1
   _weapon: {fileID: 8335548358875968425}
---- !u!114 &7671649840590773694
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6355162821186015845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bdfcc215ebfb4ca7bc1c33907a93c53e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.RigidbodyInstaller
-  _rigidbody: {fileID: 8179233504444308434}
---- !u!114 &5131648478634800681
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6355162821186015845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b71eeec1909344ff844bfab55275ac2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.MoveInstaller
-  _moveSpeed: 1
-  _moveDuration:
-    value: 0.06
---- !u!114 &5339537648890795828
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6355162821186015845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ea715d1d71a454da19cb436359c7699, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.HealthInstaller
-  _maxHealth: 2
-  _hitCollider: {fileID: 1842272872912051803}
 --- !u!114 &951191633192357580
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1790,31 +1749,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.ViewInstaller
   _animator: {fileID: 2415962780172116089}
---- !u!114 &4149041947374514220
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6355162821186015845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 228096ab3bbb4a1d9f7be31ab3df9b09, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.RotationInstaller
-  _rotationSpeed: 640
---- !u!114 &6931966292994551947
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6355162821186015845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5608ac30e1bf4f5fb7b293622d465cb9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.AttackInstaller
 --- !u!1 &6519369982854541961
 GameObject:
   m_ObjectHideFlags: 0
@@ -2810,9 +2744,6 @@ PrefabInstance:
       addedObject: {fileID: 4161850832534430934}
     - targetCorrespondingSourceObject: {fileID: 7223745350942996134, guid: 1d8166845e4d241e8afd28e8a9249ace, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 985485225092479807}
-    - targetCorrespondingSourceObject: {fileID: 7223745350942996134, guid: 1d8166845e4d241e8afd28e8a9249ace, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1972161205301613102}
   m_SourcePrefab: {fileID: 100100000, guid: 1d8166845e4d241e8afd28e8a9249ace, type: 3}
 --- !u!4 &2845756347370805700 stripped
@@ -2883,7 +2814,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29159629b48b40f99df247dd18c949bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.HandInstaller
-  _attackInstaller: {fileID: 985485225092479807}
   _trigger: {fileID: 1972161205301613102}
   _cooldown:
     _duration: 1
@@ -2891,18 +2821,11 @@ MonoBehaviour:
   _hitDelay:
     duration: 0.4
   _damage: 1
---- !u!114 &985485225092479807
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5830116405270930420}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5608ac30e1bf4f5fb7b293622d465cb9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.AttackInstaller
+  _sphereCastInstaller:
+    _sphereCastRadius: 0.2
+    _layerMask:
+      serializedVersion: 2
+      m_Bits: 512
 --- !u!114 &1972161205301613102
 MonoBehaviour:
   m_ObjectHideFlags: 0

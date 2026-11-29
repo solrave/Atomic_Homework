@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 15328990151496328}
   - component: {fileID: 2928180286492127477}
-  - component: {fileID: 7325957374965877971}
   - component: {fileID: 613751352986619879}
   - component: {fileID: 8968943985739757763}
   m_Layer: 0
@@ -56,31 +55,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 15.4, y: 1, z: 17.76}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &7325957374965877971
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4145179459630886826}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0c799fc34130ee14f9a930d5afbe8f86, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.GameEntity
-  useUnityLifecycle: 1
-  disposeValues: 1
-  installOnAwake: 1
-  uninstallOnDestroy: 1
-  scriptableInstallers: []
-  sceneInstallers:
-  - {fileID: 613751352986619879}
-  onlySelectedGizmos: 0
-  onlyEditModeGizmos: 0
-  autoCompile: 0
-  initialTagCapacity: 1
-  initialValueCapacity: 1
-  initialBehaviourCapacity: 0
 --- !u!114 &613751352986619879
 MonoBehaviour:
   m_ObjectHideFlags: 0

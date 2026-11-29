@@ -19,33 +19,55 @@ namespace Game
 	public static class UIContextAPI
 	{
 		///Values
-		public static readonly int HealthView; // HealthScreenView
-		public static readonly int HealthCount; // StatView
-		public static readonly int AmmoCount; // StatView
+		public static readonly int DamageLevelView; // DamageLevelView
+		public static readonly int HealthView; // StatView
+		public static readonly int AmmoView; // StatView
 		public static readonly int ScoreView; // StatView
 
 		static UIContextAPI()
 		{
 			//Values
+			DamageLevelView = NameToId(nameof(DamageLevelView));
 			HealthView = NameToId(nameof(HealthView));
-			HealthCount = NameToId(nameof(HealthCount));
-			AmmoCount = NameToId(nameof(AmmoCount));
+			AmmoView = NameToId(nameof(AmmoView));
 			ScoreView = NameToId(nameof(ScoreView));
 		}
 
 
 		///Value Extensions
 
+		#region DamageLevelView
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static DamageLevelView GetDamageLevelView(this IGameUI entity) => entity.GetValue<DamageLevelView>(DamageLevelView);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool TryGetDamageLevelView(this IGameUI entity, out DamageLevelView value) => entity.TryGetValue(DamageLevelView, out value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void AddDamageLevelView(this IGameUI entity, DamageLevelView value) => entity.AddValue(DamageLevelView, value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool HasDamageLevelView(this IGameUI entity) => entity.HasValue(DamageLevelView);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool DelDamageLevelView(this IGameUI entity) => entity.DelValue(DamageLevelView);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void SetDamageLevelView(this IGameUI entity, DamageLevelView value) => entity.SetValue(DamageLevelView, value);
+
+		#endregion
+
 		#region HealthView
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HealthScreenView GetHealthView(this IGameUI entity) => entity.GetValue<HealthScreenView>(HealthView);
+		public static StatView GetHealthView(this IGameUI entity) => entity.GetValue<StatView>(HealthView);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool TryGetHealthView(this IGameUI entity, out HealthScreenView value) => entity.TryGetValue(HealthView, out value);
+		public static bool TryGetHealthView(this IGameUI entity, out StatView value) => entity.TryGetValue(HealthView, out value);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void AddHealthView(this IGameUI entity, HealthScreenView value) => entity.AddValue(HealthView, value);
+		public static void AddHealthView(this IGameUI entity, StatView value) => entity.AddValue(HealthView, value);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static bool HasHealthView(this IGameUI entity) => entity.HasValue(HealthView);
@@ -54,51 +76,29 @@ namespace Game
 		public static bool DelHealthView(this IGameUI entity) => entity.DelValue(HealthView);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void SetHealthView(this IGameUI entity, HealthScreenView value) => entity.SetValue(HealthView, value);
+		public static void SetHealthView(this IGameUI entity, StatView value) => entity.SetValue(HealthView, value);
 
 		#endregion
 
-		#region HealthCount
+		#region AmmoView
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static StatView GetHealthCount(this IGameUI entity) => entity.GetValue<StatView>(HealthCount);
+		public static StatView GetAmmoView(this IGameUI entity) => entity.GetValue<StatView>(AmmoView);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool TryGetHealthCount(this IGameUI entity, out StatView value) => entity.TryGetValue(HealthCount, out value);
+		public static bool TryGetAmmoView(this IGameUI entity, out StatView value) => entity.TryGetValue(AmmoView, out value);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void AddHealthCount(this IGameUI entity, StatView value) => entity.AddValue(HealthCount, value);
+		public static void AddAmmoView(this IGameUI entity, StatView value) => entity.AddValue(AmmoView, value);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool HasHealthCount(this IGameUI entity) => entity.HasValue(HealthCount);
+		public static bool HasAmmoView(this IGameUI entity) => entity.HasValue(AmmoView);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool DelHealthCount(this IGameUI entity) => entity.DelValue(HealthCount);
+		public static bool DelAmmoView(this IGameUI entity) => entity.DelValue(AmmoView);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void SetHealthCount(this IGameUI entity, StatView value) => entity.SetValue(HealthCount, value);
-
-		#endregion
-
-		#region AmmoCount
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static StatView GetAmmoCount(this IGameUI entity) => entity.GetValue<StatView>(AmmoCount);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool TryGetAmmoCount(this IGameUI entity, out StatView value) => entity.TryGetValue(AmmoCount, out value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void AddAmmoCount(this IGameUI entity, StatView value) => entity.AddValue(AmmoCount, value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool HasAmmoCount(this IGameUI entity) => entity.HasValue(AmmoCount);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool DelAmmoCount(this IGameUI entity) => entity.DelValue(AmmoCount);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void SetAmmoCount(this IGameUI entity, StatView value) => entity.SetValue(AmmoCount, value);
+		public static void SetAmmoView(this IGameUI entity, StatView value) => entity.SetValue(AmmoView, value);
 
 		#endregion
 

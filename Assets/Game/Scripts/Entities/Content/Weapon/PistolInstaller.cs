@@ -15,8 +15,7 @@ namespace Game
         [SerializeField]
         private Transform _firePoint;
         
-        [SerializeField]
-        private AttackInstaller _attackInstaller;
+        private readonly AttackInstaller _attackInstaller = new();
         
         [SerializeField]
         private Cooldown _cooldown;

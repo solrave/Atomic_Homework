@@ -1,15 +1,17 @@
-﻿using Atomic.Elements;
+﻿using System;
+using Atomic.Elements;
 using Atomic.Entities;
 using UnityEngine;
 
 namespace Game
 {
-    public class RotationInstaller : GameEntityInstaller
+    [Serializable]
+    public class RotationInstaller : IEntityInstaller<IGameEntity>
     {
         [SerializeField]
         private float _rotationSpeed;
         
-        public override void Install(IGameEntity entity)
+        public void Install(IGameEntity entity)
         {
             entity.AddRotationSpeed(new Variable<float>(_rotationSpeed));
             entity.AddLookDirection(Vector3.zero);

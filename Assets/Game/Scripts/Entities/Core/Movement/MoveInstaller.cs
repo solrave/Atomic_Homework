@@ -1,10 +1,12 @@
-﻿using Atomic.Elements;
+﻿using System;
+using Atomic.Elements;
 using Atomic.Entities;
 using UnityEngine;
 
 namespace Game
 {
-    public class RigidbodyMoveInstaller : GameEntityInstaller
+    [Serializable]
+    public class MoveInstaller : IEntityInstaller<IGameEntity>
     {
         [SerializeField]
         private float _moveSpeed;
@@ -12,7 +14,7 @@ namespace Game
         [SerializeField]
         private Const<float> _moveDuration;
         
-        public override void Install(IGameEntity entity)
+        public void Install(IGameEntity entity)
         {
             entity.AddMoveableTag();
             

@@ -1399,11 +1399,7 @@ GameObject:
   - component: {fileID: 956588022611877713}
   - component: {fileID: 6336180635246286016}
   - component: {fileID: 7789279423559653115}
-  - component: {fileID: 43682624458955954}
-  - component: {fileID: 3829406740677422837}
   - component: {fileID: 7447445132020411830}
-  - component: {fileID: 4158929337320299063}
-  - component: {fileID: 3934656177335163850}
   m_Layer: 9
   m_Name: Character
   m_TagString: Player
@@ -1497,41 +1493,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e689d80c023412dae16047dd7a35531, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.CharacterInstaller
-  _rigidBodyInstaller: {fileID: 4158929337320299063}
-  _rigidBodyMoveInstaller: {fileID: 43682624458955954}
-  _rotationInstaller: {fileID: 3934656177335163850}
-  _healthInstaller: {fileID: 3829406740677422837}
+  _rigidbody: {fileID: 956588022611877713}
+  _moveInstaller:
+    _moveSpeed: 4
+    _moveDuration:
+      value: 0.2
+  _rotationInstaller:
+    _rotationSpeed: 720
+  _healthInstaller:
+    _maxHealth: 5
+    _hitCollider: {fileID: 5168095568867884736}
   _viewInstaller: {fileID: 7447445132020411830}
   _weapon: {fileID: 3336850022616289553}
---- !u!114 &43682624458955954
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3578180279390331970}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b71eeec1909344ff844bfab55275ac2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.MoveInstaller
-  _moveSpeed: 4
-  _moveDuration:
-    value: 0.06
---- !u!114 &3829406740677422837
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3578180279390331970}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ea715d1d71a454da19cb436359c7699, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.HealthInstaller
-  _maxHealth: 333333
-  _hitCollider: {fileID: 5168095568867884736}
 --- !u!114 &7447445132020411830
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1545,32 +1518,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.CharacterViewInstaller
   _animator: {fileID: 676053041413999030}
---- !u!114 &4158929337320299063
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3578180279390331970}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bdfcc215ebfb4ca7bc1c33907a93c53e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.RigidbodyInstaller
-  _rigidbody: {fileID: 956588022611877713}
---- !u!114 &3934656177335163850
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3578180279390331970}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 228096ab3bbb4a1d9f7be31ab3df9b09, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.RotationInstaller
-  _rotationSpeed: 720
 --- !u!1 &3818262767236408140
 GameObject:
   m_ObjectHideFlags: 0
@@ -2867,9 +2814,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2555051196878869353, guid: 8c9bfd0f9949b4ed0b1b7e6c4a039d83, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8896273558138171432}
-    - targetCorrespondingSourceObject: {fileID: 2555051196878869353, guid: 8c9bfd0f9949b4ed0b1b7e6c4a039d83, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7514724642488947677}
   m_SourcePrefab: {fileID: 100100000, guid: 8c9bfd0f9949b4ed0b1b7e6c4a039d83, type: 3}
 --- !u!1 &7112523048471529541 stripped
 GameObject:
@@ -2916,23 +2860,9 @@ MonoBehaviour:
   _ammo: 88
   _spreadAngle: 0.25
   _firePoint: {fileID: 7963259529692892511}
-  _projectilePrefab: {fileID: 5334448998248674386, guid: fc383e20fc5b342059ed5ab71e30da44, type: 3}
-  _attackInstaller: {fileID: 7514724642488947677}
   _cooldown:
     _duration: 1
     _time: 0.1
---- !u!114 &7514724642488947677
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7112523048471529541}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5608ac30e1bf4f5fb7b293622d465cb9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.GunFireInstaller
 --- !u!4 &7708566380249203598 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3115307619230652578, guid: 8c9bfd0f9949b4ed0b1b7e6c4a039d83, type: 3}

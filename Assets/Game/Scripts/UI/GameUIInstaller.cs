@@ -1,30 +1,32 @@
 ﻿using Atomic.Entities;
-using Game.UI;
 using UnityEngine;
 
-namespace Game
+namespace Game.UI
 {
     public sealed class GameUIInstaller : SceneEntityInstaller<IGameUI>
     {
         [SerializeField]
-        private HealthScreenView _healthScreenView;
+        private DamageLevelView _damageLevelView;
 
         [SerializeField]
-        private StatView _healthCount;
+        private StatView _healthView;
         
         [SerializeField]
-        private StatView _ammoCount;
+        private StatView _ammoView;
         
         [SerializeField]
-        private StatView _killCount;
+        private StatView _scoreView;
         
         public override void Install(IGameUI ui)
         {
-            ui.AddHealthView(_healthScreenView);
-            ui.AddHealthCount(_healthCount);
-            ui.AddScoreView(_killCount);
-            ui.AddAmmoCount(_ammoCount);
-            ui.AddBehaviour<GameUIPresenter>();
+            ui.AddDamageLevelView(_damageLevelView);
+            ui.AddHealthView(_healthView);
+            ui.AddScoreView(_scoreView);
+            ui.AddAmmoView(_ammoView);
+            ui.AddBehaviour<ScoreViewPresenter>();
+            ui.AddBehaviour<AmmoViewPresenter>();
+            ui.AddBehaviour<HealthViewPresenter>();
+            ui.AddBehaviour<DamageLevelPresenter>();
         }
     }
 }

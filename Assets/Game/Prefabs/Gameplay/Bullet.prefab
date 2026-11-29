@@ -46,8 +46,6 @@ GameObject:
   - component: {fileID: 5334448998248674386}
   - component: {fileID: 3379926043105242265}
   - component: {fileID: -4591464868371161562}
-  - component: {fileID: 8206345937044391809}
-  - component: {fileID: 8523009284517472860}
   m_Layer: 12
   m_Name: Bullet
   m_TagString: Bullet
@@ -156,8 +154,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d19502d1bd54738963b556393b07592, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Entities.Bullet.BulletInstaller
-  _rigidBodyInstaller: {fileID: 8206345937044391809}
-  _rigidBodyMoveInstaller: {fileID: 8523009284517472860}
+  _rigidbody: {fileID: 2293162354956507346}
+  _rigidBodyMoveInstaller:
+    _moveSpeed: 10
+    _moveDuration:
+      value: 0.2
   _trigger: {fileID: -4591464868371161562}
   _damage: 1
   _sphereCastRadius: 0.1
@@ -178,34 +179,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c11f7caf293d4158bfbb8855eade79be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Atomic.Elements::Atomic.Elements.TriggerEvents
---- !u!114 &8206345937044391809
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8829669804357326195}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bdfcc215ebfb4ca7bc1c33907a93c53e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.RigidbodyInstaller
-  _rigidbody: {fileID: 2293162354956507346}
---- !u!114 &8523009284517472860
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8829669804357326195}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b71eeec1909344ff844bfab55275ac2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.RigidbodyMoveInstaller
-  _moveSpeed: 40
-  _moveDuration:
-    value: 0.5
 --- !u!1001 &2426699191576222108
 PrefabInstance:
   m_ObjectHideFlags: 0

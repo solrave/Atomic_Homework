@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    public sealed class HealthScreenView : MonoBehaviour
+    public sealed class DamageLevelView : MonoBehaviour
     {
         private const float LOW_INJURED = 0.75f;
         private const float MEDIUM_INJURED = 0.5f;

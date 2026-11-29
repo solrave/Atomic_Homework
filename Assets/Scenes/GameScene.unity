@@ -2268,17 +2268,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4783843702499642, guid: 4ba8e3a7f65eabb4480a8692eee3965f, type: 3}
   m_PrefabInstance: {fileID: 174202491}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &176507946 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4794328611557280731, guid: 69a29ff4468e6456e888262b30735f8c, type: 3}
-  m_PrefabInstance: {fileID: 2928555308454414446}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &195589906
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25603,25 +25592,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c799fc34130ee14f9a930d5afbe8f86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.GameEntity
---- !u!1 &2087522109 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 230523248208669166, guid: 69a29ff4468e6456e888262b30735f8c, type: 3}
+--- !u!114 &2087522111 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4273148406982960532, guid: 69a29ff4468e6456e888262b30735f8c, type: 3}
   m_PrefabInstance: {fileID: 2928555308454414446}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2087522111
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2087522109}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f707c15d9c42428ca29ae1c5ed29e8d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.StatView
-  valueText: {fileID: 176507946}
-  progressBar: {fileID: 0}
 --- !u!1001 &2088375297
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26867,7 +26848,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1662961120376883895, guid: ec84880a8eeb045f781ce1bd97daf080, type: 3}
       propertyPath: m_Name
-      value: HealthScreen
+      value: DamageLevelIndicator
       objectReference: {fileID: 0}
     - target: {fileID: 3008561469758032239, guid: ec84880a8eeb045f781ce1bd97daf080, type: 3}
       propertyPath: healthDisplay
@@ -27226,7 +27207,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 230523248208669166, guid: 69a29ff4468e6456e888262b30735f8c, type: 3}
       propertyPath: m_Name
-      value: KillsView
+      value: ScoreView
       objectReference: {fileID: 0}
     - target: {fileID: 5426925789724831932, guid: 69a29ff4468e6456e888262b30735f8c, type: 3}
       propertyPath: m_Pivot.x
@@ -27311,10 +27292,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 230523248208669166, guid: 69a29ff4468e6456e888262b30735f8c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2087522111}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 69a29ff4468e6456e888262b30735f8c, type: 3}
 --- !u!114 &3368907948363335244
 MonoBehaviour:
@@ -27810,10 +27788,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: abbab046a7e64b75b4772d0908da796c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.GameUIInstaller
-  _healthScreenView: {fileID: 548561269895222117}
-  _healthCount: {fileID: 7160444056652517396}
-  _ammoCount: {fileID: 7160444056652517395}
-  _killCount: {fileID: 2087522111}
+  _damageLevelView: {fileID: 548561269895222117}
+  _healthView: {fileID: 7160444056652517396}
+  _ammoView: {fileID: 7160444056652517395}
+  _scoreView: {fileID: 2087522111}
 --- !u!1001 &7160444056652517393
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28276,7 +28254,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 7514724642488947677, guid: 25ded69825984498db7dacfedbed37a1, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -28290,5 +28269,5 @@ SceneRoots:
   - {fileID: 458326645}
   - {fileID: 9048405937420967252}
   - {fileID: 261950140}
-  - {fileID: 1676091983}
   - {fileID: 548618061}
+  - {fileID: 1676091983}

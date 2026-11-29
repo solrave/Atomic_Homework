@@ -15,7 +15,7 @@ tags:
   # - Enemy
 
 values:
-  -HealthView : HealthScreenView
-  -HealthCount  : StatView
-  -AmmoCount  : StatView
+  -DamageLevelView : DamageLevelView
+  -HealthView  : StatView
+  -AmmoView  : StatView
   -ScoreView : StatView

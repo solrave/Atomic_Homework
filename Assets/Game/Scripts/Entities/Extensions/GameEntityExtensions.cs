@@ -9,6 +9,7 @@ namespace Game
         {
             entity = null;
 
+            if (component == null) return false;
             if (!component.TryGetEntity(out var found))
                 return false;
 

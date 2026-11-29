@@ -1,10 +1,12 @@
-﻿using Atomic.Elements;
+﻿using System;
+using Atomic.Elements;
 using Atomic.Entities;
 using UnityEngine;
 
 namespace Game
 {
-    public class HealthInstaller : GameEntityInstaller
+    [Serializable]
+    public class HealthInstaller : IEntityInstaller<IGameEntity>
     {
         [SerializeField] 
         private int _maxHealth;
@@ -12,7 +14,7 @@ namespace Game
         [SerializeField]
         private Collider _hitCollider;
 
-        public override void Install(IGameEntity entity)
+        public void Install(IGameEntity entity)
         {
             entity.AddDamageableTag();
             entity.AddAliveTag();

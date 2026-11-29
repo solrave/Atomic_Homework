@@ -1,40 +1,32 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Atomic.Elements;
 using Atomic.Entities;
 using UnityEngine;
 
 namespace Game
 {
-    public class TargetSelectBehaviour : IGameEntityInit, IGameEntityDispose
+    public class ZoneAttackTrigger : MonoBehaviour
     {
-        private TriggerEvents _trigger;
+        [SerializeField]
         private List<GameEntity> _enemies;
-        
-        public void Init(IGameEntity entity)
+
+        [SerializeField]
+        private TriggerEvents _trigger;
+
+        private void Start()
         {
-            _trigger = entity.GetTrigger();
             _trigger.OnEntered += this.OnTriggerEntered;
             _trigger.OnExited += this.OnTriggerExited;
-            _enemies = entity.GetTriggerEnemies();
         }
-        
-        public void Dispose(IGameEntity entity)
+
+        private void OnDestroy()
         {
             _trigger.OnEntered -= this.OnTriggerEntered;
             _trigger.OnExited -= this.OnTriggerExited;
         }
-
-        private void OnTriggerEntered(Collider target)
-        {
-            SelectTarget(target);
-        }
-
-        private void OnTriggerExited(Collider target)
-        {
-            ReleaseTarget(target);
-        }
         
-        private void SelectTarget(Collider target)
+        private void OnTriggerEntered(Collider target)
         {
             foreach (var enemy in _enemies)
             {
@@ -42,7 +34,7 @@ namespace Game
             }
         }
 
-        private void ReleaseTarget(Collider target)
+        private void OnTriggerExited(Collider target)
         {
             foreach (var enemy in _enemies)
             {

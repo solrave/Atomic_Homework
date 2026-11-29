@@ -7,15 +7,11 @@ namespace Game
     {
         public static void SetTarget(this IGameEntity entity, Collider target)
         {
-            Debug.Log("Trigger1");
-            
             if (!target.TryGetGameEntity(out var player))
                 return;
-            Debug.Log("Trigger222");
 
             if (!player.HasAliveTag() || !player.HasPlayerTag())
                 return;
-            Debug.Log("Trigger222");
 
             entity.GetTarget().Value = player;
         }

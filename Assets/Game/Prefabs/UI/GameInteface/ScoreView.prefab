@@ -10,8 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 5426925789724831932}
   - component: {fileID: 4183581637371536099}
+  - component: {fileID: 4273148406982960532}
   m_Layer: 5
-  m_Name: KillsView
+  m_Name: ScoreView
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -46,6 +47,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 230523248208669166}
   m_CullTransparentMesh: 1
+--- !u!114 &4273148406982960532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 230523248208669166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f707c15d9c42428ca29ae1c5ed29e8d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.StatView
+  valueText: {fileID: 4794328611557280731}
+  progressBar: {fileID: 0}
 --- !u!1 &6511748489018863136
 GameObject:
   m_ObjectHideFlags: 0

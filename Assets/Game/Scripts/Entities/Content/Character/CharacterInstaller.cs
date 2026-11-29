@@ -6,17 +6,20 @@ namespace Game
 {
     public class CharacterInstaller : GameEntityInstaller
     {
-        [SerializeField] 
-        private RigidbodyInstaller _rigidBodyInstaller;
+        [Header("CORE==============================")]
+        [SerializeField]
+        private Rigidbody _rigidbody;
         
         [SerializeField] 
-        private RigidbodyMoveInstaller _rigidBodyMoveInstaller;
+        private MoveInstaller _moveInstaller;
         
         [SerializeField] 
         private RotationInstaller _rotationInstaller;
 
         [SerializeField]
         private HealthInstaller _healthInstaller;
+        [Header("====================================")]
+        
 
         [SerializeField]
         private ViewInstaller _viewInstaller;
@@ -30,8 +33,8 @@ namespace Game
            character.AddWeapon(new Variable<IGameEntity>(_weapon));
            _weapon.WhenInstall(() => _weapon.GetAttackCondition().Add(character, character.IsAliveTarget));
            
-           _rigidBodyInstaller.Install(character);
-           _rigidBodyMoveInstaller.Install(character);
+           character.AddRigidbody(_rigidbody);
+           _moveInstaller.Install(character);
            _rotationInstaller.Install(character);
            _healthInstaller.Install(character);
            _viewInstaller.Install(character);
