@@ -206,6 +206,7 @@ GameObject:
   - component: {fileID: 1322143951073860814}
   - component: {fileID: 1309541090851605987}
   - component: {fileID: 3612839411863375220}
+  - component: {fileID: 3284442900363280036}
   m_Layer: 11
   m_Name: HealthItem
   m_TagString: Untagged
@@ -271,6 +272,7 @@ MonoBehaviour:
   scriptableInstallers: []
   sceneInstallers:
   - {fileID: 1309541090851605987}
+  - {fileID: 3284442900363280036}
   onlySelectedGizmos: 0
   onlyEditModeGizmos: 0
   autoCompile: 0
@@ -291,8 +293,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.HealthPickupInstaller
   _trigger: {fileID: 3612839411863375220}
   _amount: 2
-  _vfx: {fileID: 3922024436423282089}
-  _sfx: {fileID: 2298006360191853931}
 --- !u!114 &3612839411863375220
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -305,6 +305,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c11f7caf293d4158bfbb8855eade79be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Atomic.Elements::Atomic.Elements.TriggerEvents
+--- !u!114 &3284442900363280036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5903764127141603557}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fcf5cf0d479428194b3ab4968b85480, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.ItemView
+  _vfx: {fileID: 3922024436423282089}
+  _sfx: {fileID: 2298006360191853931}
 --- !u!1001 &7860753860947560585
 PrefabInstance:
   m_ObjectHideFlags: 0

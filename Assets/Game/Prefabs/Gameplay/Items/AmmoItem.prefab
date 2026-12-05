@@ -174,6 +174,7 @@ GameObject:
   - component: {fileID: 4507706674194550818}
   - component: {fileID: 5340088768723465745}
   - component: {fileID: 7008755718767433219}
+  - component: {fileID: 7222245115843212222}
   m_Layer: 11
   m_Name: AmmoItem
   m_TagString: Untagged
@@ -239,6 +240,7 @@ MonoBehaviour:
   scriptableInstallers: []
   sceneInstallers:
   - {fileID: 5340088768723465745}
+  - {fileID: 7222245115843212222}
   onlySelectedGizmos: 0
   onlyEditModeGizmos: 0
   autoCompile: 0
@@ -259,8 +261,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.AmmoItemInstaller
   _trigger: {fileID: 7008755718767433219}
   _amount: 4
-  _vfx: {fileID: 4254272687195834861}
-  _sfx: {fileID: 411501554367385950}
 --- !u!114 &7008755718767433219
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -273,6 +273,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c11f7caf293d4158bfbb8855eade79be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Atomic.Elements::Atomic.Elements.TriggerEvents
+--- !u!114 &7222245115843212222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3332313712654455240}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fcf5cf0d479428194b3ab4968b85480, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.ItemView
+  _vfx: {fileID: 4254272687195834861}
+  _sfx: {fileID: 411501554367385950}
 --- !u!1 &7655232285111366949
 GameObject:
   m_ObjectHideFlags: 0

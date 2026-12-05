@@ -2683,7 +2683,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1416792984943742102, guid: 1d8166845e4d241e8afd28e8a9249ace, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.811
+      value: 0.279
       objectReference: {fileID: 0}
     - target: {fileID: 1416792984943742102, guid: 1d8166845e4d241e8afd28e8a9249ace, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2814,15 +2814,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29159629b48b40f99df247dd18c949bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.HandInstaller
-  _trigger: {fileID: 1972161205301613102}
   _cooldown:
-    _duration: 1
+    _duration: 0.8
     _time: 0
   _hitDelay:
-    duration: 0.4
+    duration: 0.6
   _damage: 1
   _sphereCastInstaller:
     _sphereCastRadius: 0.2
+    _sphereCastDistance: 0.9
     _layerMask:
       serializedVersion: 2
       m_Bits: 512

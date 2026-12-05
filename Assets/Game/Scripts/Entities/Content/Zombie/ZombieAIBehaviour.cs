@@ -19,17 +19,20 @@ namespace Game
             
             if (!_target.IsAliveTarget() || !zombie.IsAliveTarget()) return;
             
-            var direction = _target.GetRigidbody().position - zombie.GetRigidbody().position;
+            var direction = _target.GetPosition().Value - zombie.GetPosition().Value;
             var flatDirection = new Vector3(direction.x, 0, direction.z);
             
             if (flatDirection.sqrMagnitude > _attackDistance * _attackDistance)
             {
+                if (zombie.GetWeapon().Value.GetAttackInProgress().Value) 
+                    return;
+                
                 zombie.GetMoveRequest().Invoke(flatDirection.normalized);
-                zombie.SetLookDirection(flatDirection.normalized);
+                zombie.GetLookDirection().Value = flatDirection.normalized;
             }
             else
             {
-                zombie.SetLookDirection(flatDirection.normalized);
+                zombie.GetLookDirection().Value = flatDirection.normalized;
                 zombie.GetAttackRequest().Invoke(zombie.GetLookDirection().Value);
             }
         }

@@ -23,6 +23,9 @@ namespace Game
 		public static readonly int HealthView; // StatView
 		public static readonly int AmmoView; // StatView
 		public static readonly int ScoreView; // StatView
+		public static readonly int MovePad; // Joystick
+		public static readonly int LookPad; // Joystick
+		public static readonly int Character; // IGameEntity
 
 		static UIContextAPI()
 		{
@@ -31,6 +34,9 @@ namespace Game
 			HealthView = NameToId(nameof(HealthView));
 			AmmoView = NameToId(nameof(AmmoView));
 			ScoreView = NameToId(nameof(ScoreView));
+			MovePad = NameToId(nameof(MovePad));
+			LookPad = NameToId(nameof(LookPad));
+			Character = NameToId(nameof(Character));
 		}
 
 
@@ -121,6 +127,72 @@ namespace Game
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void SetScoreView(this IGameUI entity, StatView value) => entity.SetValue(ScoreView, value);
+
+		#endregion
+
+		#region MovePad
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static Joystick GetMovePad(this IGameUI entity) => entity.GetValue<Joystick>(MovePad);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool TryGetMovePad(this IGameUI entity, out Joystick value) => entity.TryGetValue(MovePad, out value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void AddMovePad(this IGameUI entity, Joystick value) => entity.AddValue(MovePad, value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool HasMovePad(this IGameUI entity) => entity.HasValue(MovePad);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool DelMovePad(this IGameUI entity) => entity.DelValue(MovePad);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void SetMovePad(this IGameUI entity, Joystick value) => entity.SetValue(MovePad, value);
+
+		#endregion
+
+		#region LookPad
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static Joystick GetLookPad(this IGameUI entity) => entity.GetValue<Joystick>(LookPad);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool TryGetLookPad(this IGameUI entity, out Joystick value) => entity.TryGetValue(LookPad, out value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void AddLookPad(this IGameUI entity, Joystick value) => entity.AddValue(LookPad, value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool HasLookPad(this IGameUI entity) => entity.HasValue(LookPad);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool DelLookPad(this IGameUI entity) => entity.DelValue(LookPad);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void SetLookPad(this IGameUI entity, Joystick value) => entity.SetValue(LookPad, value);
+
+		#endregion
+
+		#region Character
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static IGameEntity GetCharacter(this IGameUI entity) => entity.GetValue<IGameEntity>(Character);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool TryGetCharacter(this IGameUI entity, out IGameEntity value) => entity.TryGetValue(Character, out value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void AddCharacter(this IGameUI entity, IGameEntity value) => entity.AddValue(Character, value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool HasCharacter(this IGameUI entity) => entity.HasValue(Character);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool DelCharacter(this IGameUI entity) => entity.DelValue(Character);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void SetCharacter(this IGameUI entity, IGameEntity value) => entity.SetValue(Character, value);
 
 		#endregion
     }

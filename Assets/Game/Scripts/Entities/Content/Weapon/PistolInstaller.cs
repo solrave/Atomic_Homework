@@ -1,6 +1,7 @@
 ﻿using Atomic.Elements;
 using Atomic.Entities;
 using UnityEngine;
+using Event = Atomic.Elements.Event;
 
 namespace Game
 {
@@ -25,17 +26,19 @@ namespace Game
            _attackInstaller.Install(pistol);
 
            pistol.AddAmmo(new ReactiveVariable<float>(_ammo));
+           pistol.AddAttackStartedEvent(new Event());
 
            pistol.GetAttackCommand()
                .AddCondition(_ => pistol.GetAmmo().Value > 0)
                .AddCondition(_ => _cooldown.IsCompleted())
                .AddAction(_ => pistol.GetAmmo().Value--)
                .AddAction(_ => _cooldown.ResetTime())
+               .AddAction(_ => pistol.GetAttackStartedEvent().Invoke())
                .AddAction(look =>
                {
                    var bullet = GameContext.Instance.GetBulletPool().Rent();
-                   bullet.GetRigidbody().position = _firePoint.position;
-                   bullet.GetRigidbody().rotation = Quaternion.LookRotation(look).WithRandomSpread(_spreadAngle);
+                   bullet.GetTransform().position = _firePoint.position;
+                   bullet.GetTransform().rotation = Quaternion.LookRotation(look).WithRandomSpread(_spreadAngle);
                });
            
            pistol.WhenTick(_cooldown.Tick);

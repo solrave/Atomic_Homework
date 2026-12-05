@@ -32,6 +32,7 @@ namespace Game
         {
             zombie.AddEnemyTag();
             zombie.AddRigidbody(_rigidbody);
+            zombie.AddPosition(new InlineValue<Vector3>(() => zombie.GetRigidbody().position));
             zombie.AddTarget(new Variable<IGameEntity>());
             zombie.AddAttackDistance(_attackDistance);
 
@@ -50,7 +51,8 @@ namespace Game
 
             zombie.GetAttackCommand()
                 .AddCondition(_ => zombie.HasAliveTag())
-                .AddAction(direction => zombie.GetWeapon().Value.GetAttackRequest().Invoke(direction));
+                .AddAction(direction 
+                    => zombie.GetWeapon().Value.GetAttackRequest().Invoke(direction));
             
             zombie.AddBehaviour<ZombieAIBehaviour>();
         }

@@ -29,10 +29,12 @@ values:
     -MoveRequest : IRequest<Vector3>
     -MoveCommand : ICommand<Vector3, float>
     
-    -LookDirection : ReactiveVector3
+    -LookDirection : IVariable<Vector3>
     -MoveSpeed : IVariable<float>
     -RotationSpeed : IVariable<float>
     -Rigidbody : Rigidbody
+    -Transform : Transform
+    -Position : IValue<Vector3>
     
 # IsMoving
      -MoveDuration : Const<float>
@@ -54,6 +56,8 @@ values:
 # Attack
     -AttackRequest : IRequest<Vector3>
     -AttackCommand : ICommand<Vector3>
+    -AttackStartedEvent : IEvent
+    -AttackInProgress : IValue<bool>
     
 # Weapon
     -Weapon : IVariable<IGameEntity>
@@ -62,9 +66,12 @@ values:
 # Bullet
     -LifeTime : DownTimer
     -Trigger : TriggerEvents
-    -SphereCastRadius : Const<float>
-    -LayerMask : Const<LayerMask>
     -DespawnEvent : IEvent
+    
+# SphereCasts
+    -SphereCastRadius : Const<float>
+    -SphereCastDistance : Const<float>
+    -LayerMask : Const<LayerMask>
     
 # Trigger
     -TriggerEnemies : List<GameEntity>
@@ -80,8 +87,5 @@ values:
     -PickupCondition : AndExpression<IGameEntity>
     -PickupAction : ICompositeAction<IGameEntity>
     -PickupEvent : IEvent<IGameEntity>
-    
-    -VFX : ParticleSystem
-    -SFX : AudioSource
     
     -Amount : Const<int>

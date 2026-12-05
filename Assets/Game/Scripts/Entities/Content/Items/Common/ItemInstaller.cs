@@ -13,34 +13,16 @@ namespace Game
         [SerializeField] 
         private int _amount;
         
-        [Header("Pickup Visual")]
-        [SerializeField] 
-        private ParticleSystem _vfx;
-
-        [Header("Pickup Sound")]
-        [SerializeField] 
-        private AudioSource _sfx;
-        
         private DisposableComposite _disposables = new();
         
         public override void Install(IGameEntity item)
         {
             item.AddPickupTag();
             item.AddTrigger(_trigger);
-            item.AddVFX(_vfx);
-            item.AddSFX(_sfx);
             item.AddAmount(_amount);
             
             item.AddPickupRequest(new Request<IGameEntity>());
             item.AddPickupCommand(new Command<IGameEntity>());
-            
-            item.GetPickupCommand().Subscribe(_ 
-                => AudioSource.PlayClipAtPoint(item.GetSFX().clip, transform.position)).AddTo(_disposables);
-            
-            item.GetPickupCommand().Subscribe(_ 
-                => { var vfx = Instantiate(item.GetVFX(),
-                    new Vector3(transform.position.x, transform.position.y + 1, transform.position.z), transform.rotation);
-                vfx.Play();}).AddTo(_disposables);
             
             item.GetPickupCommand().Subscribe(_ 
                 => {gameObject.GetComponent<Collider>().enabled = false; 

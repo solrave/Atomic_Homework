@@ -9,7 +9,7 @@ namespace Game
         [Header("CORE==============================")]
         [SerializeField]
         private Rigidbody _rigidbody;
-        
+            
         [SerializeField] 
         private MoveInstaller _moveInstaller;
         
@@ -30,6 +30,7 @@ namespace Game
         {
            character.AddPlayerTag();
            character.AddRigidbody(_rigidbody);
+           character.AddPosition(new InlineValue<Vector3>(() => character.GetRigidbody().position));
            character.AddTrigger(_pickupTrigger);
            character.AddWeapon(new Variable<IGameEntity>(_weapon));
            _weapon.WhenInstall(() => _weapon.GetAttackCommand()

@@ -11,6 +11,9 @@ namespace Game
         
         [SerializeField]
         private float _sphereCastRadius;
+        
+        [SerializeField]
+        private float _sphereCastDistance;
 
         [SerializeField]
         private LayerMask _layerMask;
@@ -18,6 +21,7 @@ namespace Game
         public void Install(IGameEntity entity)
         {
             entity.AddSphereCastRadius(_sphereCastRadius);
+            entity.AddSphereCastDistance(_sphereCastDistance);
             entity.AddLayerMask(_layerMask);
         }
     }

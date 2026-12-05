@@ -14,7 +14,7 @@ namespace Game
         public void Install(IGameEntity entity)
         {
             entity.AddRotationSpeed(new Variable<float>(_rotationSpeed));
-            entity.AddLookDirection(Vector3.zero);
+            entity.AddLookDirection(new Variable<Vector3>(Vector3.zero));
             
             entity.AddBehaviour<LookBehaviour>();
         }

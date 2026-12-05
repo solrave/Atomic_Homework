@@ -17,7 +17,7 @@ namespace Game
         {
             var radius = bullet.GetSphereCastRadius().Value;
             var layerMask = bullet.GetLayerMask().Value;
-            var origin = bullet.GetRigidbody().position;
+            var origin = bullet.GetPosition().Value;
             var speed = bullet.GetMoveSpeed().Value;
             targetEntity = null;
 

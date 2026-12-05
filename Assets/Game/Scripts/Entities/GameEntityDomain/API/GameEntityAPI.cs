@@ -34,10 +34,12 @@ namespace Game
 		public static readonly int Animator; // Animator
 		public static readonly int MoveRequest; // IRequest<Vector3>
 		public static readonly int MoveCommand; // ICommand<Vector3,float>
-		public static readonly int LookDirection; // ReactiveVector3
+		public static readonly int LookDirection; // IVariable<Vector3>
 		public static readonly int MoveSpeed; // IVariable<float>
 		public static readonly int RotationSpeed; // IVariable<float>
 		public static readonly int Rigidbody; // Rigidbody
+		public static readonly int Transform; // Transform
+		public static readonly int Position; // IValue<Vector3>
 		public static readonly int MoveDuration; // Const<float>
 		public static readonly int MoveTime; // IVariable<float>
 		public static readonly int CurrentHealth; // IReactiveVariable<float>
@@ -48,13 +50,16 @@ namespace Game
 		public static readonly int Damage; // IVariable<int>
 		public static readonly int AttackRequest; // IRequest<Vector3>
 		public static readonly int AttackCommand; // ICommand<Vector3>
+		public static readonly int AttackStartedEvent; // IEvent
+		public static readonly int AttackInProgress; // IValue<bool>
 		public static readonly int Weapon; // IVariable<IGameEntity>
 		public static readonly int Ammo; // IReactiveVariable<float>
 		public static readonly int LifeTime; // DownTimer
 		public static readonly int Trigger; // TriggerEvents
-		public static readonly int SphereCastRadius; // Const<float>
-		public static readonly int LayerMask; // Const<LayerMask>
 		public static readonly int DespawnEvent; // IEvent
+		public static readonly int SphereCastRadius; // Const<float>
+		public static readonly int SphereCastDistance; // Const<float>
+		public static readonly int LayerMask; // Const<LayerMask>
 		public static readonly int TriggerEnemies; // List<GameEntity>
 		public static readonly int Target; // IVariable<IGameEntity>
 		public static readonly int AttackDistance; // Const<float>
@@ -63,8 +68,6 @@ namespace Game
 		public static readonly int PickupCondition; // AndExpression<IGameEntity>
 		public static readonly int PickupAction; // ICompositeAction<IGameEntity>
 		public static readonly int PickupEvent; // IEvent<IGameEntity>
-		public static readonly int VFX; // ParticleSystem
-		public static readonly int SFX; // AudioSource
 		public static readonly int Amount; // Const<int>
 
 		static GameEntityAPI()
@@ -85,6 +88,8 @@ namespace Game
 			MoveSpeed = NameToId(nameof(MoveSpeed));
 			RotationSpeed = NameToId(nameof(RotationSpeed));
 			Rigidbody = NameToId(nameof(Rigidbody));
+			Transform = NameToId(nameof(Transform));
+			Position = NameToId(nameof(Position));
 			MoveDuration = NameToId(nameof(MoveDuration));
 			MoveTime = NameToId(nameof(MoveTime));
 			CurrentHealth = NameToId(nameof(CurrentHealth));
@@ -95,13 +100,16 @@ namespace Game
 			Damage = NameToId(nameof(Damage));
 			AttackRequest = NameToId(nameof(AttackRequest));
 			AttackCommand = NameToId(nameof(AttackCommand));
+			AttackStartedEvent = NameToId(nameof(AttackStartedEvent));
+			AttackInProgress = NameToId(nameof(AttackInProgress));
 			Weapon = NameToId(nameof(Weapon));
 			Ammo = NameToId(nameof(Ammo));
 			LifeTime = NameToId(nameof(LifeTime));
 			Trigger = NameToId(nameof(Trigger));
-			SphereCastRadius = NameToId(nameof(SphereCastRadius));
-			LayerMask = NameToId(nameof(LayerMask));
 			DespawnEvent = NameToId(nameof(DespawnEvent));
+			SphereCastRadius = NameToId(nameof(SphereCastRadius));
+			SphereCastDistance = NameToId(nameof(SphereCastDistance));
+			LayerMask = NameToId(nameof(LayerMask));
 			TriggerEnemies = NameToId(nameof(TriggerEnemies));
 			Target = NameToId(nameof(Target));
 			AttackDistance = NameToId(nameof(AttackDistance));
@@ -110,8 +118,6 @@ namespace Game
 			PickupCondition = NameToId(nameof(PickupCondition));
 			PickupAction = NameToId(nameof(PickupAction));
 			PickupEvent = NameToId(nameof(PickupEvent));
-			VFX = NameToId(nameof(VFX));
-			SFX = NameToId(nameof(SFX));
 			Amount = NameToId(nameof(Amount));
 		}
 
@@ -268,13 +274,13 @@ namespace Game
 		#region LookDirection
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static ReactiveVector3 GetLookDirection(this IGameEntity entity) => entity.GetValue<ReactiveVector3>(LookDirection);
+		public static IVariable<Vector3> GetLookDirection(this IGameEntity entity) => entity.GetValue<IVariable<Vector3>>(LookDirection);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool TryGetLookDirection(this IGameEntity entity, out ReactiveVector3 value) => entity.TryGetValue(LookDirection, out value);
+		public static bool TryGetLookDirection(this IGameEntity entity, out IVariable<Vector3> value) => entity.TryGetValue(LookDirection, out value);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void AddLookDirection(this IGameEntity entity, ReactiveVector3 value) => entity.AddValue(LookDirection, value);
+		public static void AddLookDirection(this IGameEntity entity, IVariable<Vector3> value) => entity.AddValue(LookDirection, value);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static bool HasLookDirection(this IGameEntity entity) => entity.HasValue(LookDirection);
@@ -283,7 +289,7 @@ namespace Game
 		public static bool DelLookDirection(this IGameEntity entity) => entity.DelValue(LookDirection);
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void SetLookDirection(this IGameEntity entity, ReactiveVector3 value) => entity.SetValue(LookDirection, value);
+		public static void SetLookDirection(this IGameEntity entity, IVariable<Vector3> value) => entity.SetValue(LookDirection, value);
 
 		#endregion
 
@@ -350,6 +356,50 @@ namespace Game
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void SetRigidbody(this IGameEntity entity, Rigidbody value) => entity.SetValue(Rigidbody, value);
+
+		#endregion
+
+		#region Transform
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static Transform GetTransform(this IGameEntity entity) => entity.GetValue<Transform>(Transform);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool TryGetTransform(this IGameEntity entity, out Transform value) => entity.TryGetValue(Transform, out value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void AddTransform(this IGameEntity entity, Transform value) => entity.AddValue(Transform, value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool HasTransform(this IGameEntity entity) => entity.HasValue(Transform);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool DelTransform(this IGameEntity entity) => entity.DelValue(Transform);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void SetTransform(this IGameEntity entity, Transform value) => entity.SetValue(Transform, value);
+
+		#endregion
+
+		#region Position
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static IValue<Vector3> GetPosition(this IGameEntity entity) => entity.GetValue<IValue<Vector3>>(Position);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool TryGetPosition(this IGameEntity entity, out IValue<Vector3> value) => entity.TryGetValue(Position, out value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void AddPosition(this IGameEntity entity, IValue<Vector3> value) => entity.AddValue(Position, value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool HasPosition(this IGameEntity entity) => entity.HasValue(Position);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool DelPosition(this IGameEntity entity) => entity.DelValue(Position);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void SetPosition(this IGameEntity entity, IValue<Vector3> value) => entity.SetValue(Position, value);
 
 		#endregion
 
@@ -573,6 +623,50 @@ namespace Game
 
 		#endregion
 
+		#region AttackStartedEvent
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static IEvent GetAttackStartedEvent(this IGameEntity entity) => entity.GetValue<IEvent>(AttackStartedEvent);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool TryGetAttackStartedEvent(this IGameEntity entity, out IEvent value) => entity.TryGetValue(AttackStartedEvent, out value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void AddAttackStartedEvent(this IGameEntity entity, IEvent value) => entity.AddValue(AttackStartedEvent, value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool HasAttackStartedEvent(this IGameEntity entity) => entity.HasValue(AttackStartedEvent);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool DelAttackStartedEvent(this IGameEntity entity) => entity.DelValue(AttackStartedEvent);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void SetAttackStartedEvent(this IGameEntity entity, IEvent value) => entity.SetValue(AttackStartedEvent, value);
+
+		#endregion
+
+		#region AttackInProgress
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static IValue<bool> GetAttackInProgress(this IGameEntity entity) => entity.GetValue<IValue<bool>>(AttackInProgress);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool TryGetAttackInProgress(this IGameEntity entity, out IValue<bool> value) => entity.TryGetValue(AttackInProgress, out value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void AddAttackInProgress(this IGameEntity entity, IValue<bool> value) => entity.AddValue(AttackInProgress, value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool HasAttackInProgress(this IGameEntity entity) => entity.HasValue(AttackInProgress);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool DelAttackInProgress(this IGameEntity entity) => entity.DelValue(AttackInProgress);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void SetAttackInProgress(this IGameEntity entity, IValue<bool> value) => entity.SetValue(AttackInProgress, value);
+
+		#endregion
+
 		#region Weapon
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -661,6 +755,28 @@ namespace Game
 
 		#endregion
 
+		#region DespawnEvent
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static IEvent GetDespawnEvent(this IGameEntity entity) => entity.GetValue<IEvent>(DespawnEvent);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool TryGetDespawnEvent(this IGameEntity entity, out IEvent value) => entity.TryGetValue(DespawnEvent, out value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void AddDespawnEvent(this IGameEntity entity, IEvent value) => entity.AddValue(DespawnEvent, value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool HasDespawnEvent(this IGameEntity entity) => entity.HasValue(DespawnEvent);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool DelDespawnEvent(this IGameEntity entity) => entity.DelValue(DespawnEvent);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void SetDespawnEvent(this IGameEntity entity, IEvent value) => entity.SetValue(DespawnEvent, value);
+
+		#endregion
+
 		#region SphereCastRadius
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -683,6 +799,28 @@ namespace Game
 
 		#endregion
 
+		#region SphereCastDistance
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static Const<float> GetSphereCastDistance(this IGameEntity entity) => entity.GetValue<Const<float>>(SphereCastDistance);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool TryGetSphereCastDistance(this IGameEntity entity, out Const<float> value) => entity.TryGetValue(SphereCastDistance, out value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void AddSphereCastDistance(this IGameEntity entity, Const<float> value) => entity.AddValue(SphereCastDistance, value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool HasSphereCastDistance(this IGameEntity entity) => entity.HasValue(SphereCastDistance);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool DelSphereCastDistance(this IGameEntity entity) => entity.DelValue(SphereCastDistance);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void SetSphereCastDistance(this IGameEntity entity, Const<float> value) => entity.SetValue(SphereCastDistance, value);
+
+		#endregion
+
 		#region LayerMask
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -702,28 +840,6 @@ namespace Game
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void SetLayerMask(this IGameEntity entity, Const<LayerMask> value) => entity.SetValue(LayerMask, value);
-
-		#endregion
-
-		#region DespawnEvent
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static IEvent GetDespawnEvent(this IGameEntity entity) => entity.GetValue<IEvent>(DespawnEvent);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool TryGetDespawnEvent(this IGameEntity entity, out IEvent value) => entity.TryGetValue(DespawnEvent, out value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void AddDespawnEvent(this IGameEntity entity, IEvent value) => entity.AddValue(DespawnEvent, value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool HasDespawnEvent(this IGameEntity entity) => entity.HasValue(DespawnEvent);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool DelDespawnEvent(this IGameEntity entity) => entity.DelValue(DespawnEvent);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void SetDespawnEvent(this IGameEntity entity, IEvent value) => entity.SetValue(DespawnEvent, value);
 
 		#endregion
 
@@ -900,50 +1016,6 @@ namespace Game
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void SetPickupEvent(this IGameEntity entity, IEvent<IGameEntity> value) => entity.SetValue(PickupEvent, value);
-
-		#endregion
-
-		#region VFX
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static ParticleSystem GetVFX(this IGameEntity entity) => entity.GetValue<ParticleSystem>(VFX);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool TryGetVFX(this IGameEntity entity, out ParticleSystem value) => entity.TryGetValue(VFX, out value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void AddVFX(this IGameEntity entity, ParticleSystem value) => entity.AddValue(VFX, value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool HasVFX(this IGameEntity entity) => entity.HasValue(VFX);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool DelVFX(this IGameEntity entity) => entity.DelValue(VFX);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void SetVFX(this IGameEntity entity, ParticleSystem value) => entity.SetValue(VFX, value);
-
-		#endregion
-
-		#region SFX
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static AudioSource GetSFX(this IGameEntity entity) => entity.GetValue<AudioSource>(SFX);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool TryGetSFX(this IGameEntity entity, out AudioSource value) => entity.TryGetValue(SFX, out value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void AddSFX(this IGameEntity entity, AudioSource value) => entity.AddValue(SFX, value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool HasSFX(this IGameEntity entity) => entity.HasValue(SFX);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool DelSFX(this IGameEntity entity) => entity.DelValue(SFX);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void SetSFX(this IGameEntity entity, AudioSource value) => entity.SetValue(SFX, value);
 
 		#endregion
 

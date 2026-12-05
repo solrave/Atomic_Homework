@@ -19,3 +19,6 @@ values:
   -HealthView  : StatView
   -AmmoView  : StatView
   -ScoreView : StatView
+  -MovePad : Joystick
+  -LookPad : Joystick
+  -Character : IGameEntity

@@ -22,5 +22,13 @@ namespace Game
         {
             return  Time.time - entity.GetMoveTime().Value <= entity.GetMoveDuration().Value;
         }
+        
+        public static void TransformMoveStep(this IGameEntity entity, Vector3 direction, float deltaTime)
+        {
+            var body = entity.GetTransform().transform;
+            var speed = entity.GetMoveSpeed().Value;
+            body.Translate
+                (direction * (speed * deltaTime), Space.World);
+        }
     }
 }

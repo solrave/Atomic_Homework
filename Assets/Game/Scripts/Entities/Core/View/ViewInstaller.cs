@@ -24,12 +24,15 @@ namespace Game
                 .SetBool(IsMoving, entity.IsMoving()))
                 .AddTo(_disposables);
             
-            entity.GetCurrentHealth().Subscribe(currentHealth => { if (currentHealth <= 0)
-                    _animator.SetBool(Death, true);}).AddTo(_disposables);
+            entity.GetCurrentHealth().Subscribe(currentHealth 
+                    => { if (currentHealth <= 0) _animator.SetBool(Death, true);})
+                .AddTo(_disposables);
             
             entity.GetWeapon().Value.WhenInit(()
-                => entity.GetWeapon().Value.GetAttackCommand().Subscribe(_
-                    => entity.GetAnimator().SetTrigger(Attack))).AddTo(_disposables);
+                => entity.GetWeapon().Value
+                    .GetAttackStartedEvent()
+                    .Subscribe(() => entity.GetAnimator().SetTrigger(Attack)))
+                .AddTo(_disposables);
             
             entity.GetTakeDamageCommand().Subscribe(_ 
                 => _animator.SetTrigger(TakeDamage)).AddTo(_disposables);

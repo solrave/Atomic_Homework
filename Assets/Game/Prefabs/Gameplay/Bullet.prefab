@@ -41,7 +41,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6795422085097260040}
-  - component: {fileID: 2293162354956507346}
   - component: {fileID: 2852948263122311593}
   - component: {fileID: 5334448998248674386}
   - component: {fileID: 3379926043105242265}
@@ -69,33 +68,6 @@ Transform:
   - {fileID: 2727797068301087175}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!54 &2293162354956507346
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8829669804357326195}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 112
-  m_CollisionDetection: 3
 --- !u!135 &2852948263122311593
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -154,14 +126,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d19502d1bd54738963b556393b07592, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Entities.Bullet.BulletInstaller
-  _rigidbody: {fileID: 2293162354956507346}
+  _transform: {fileID: 6795422085097260040}
   _moveInstaller:
     _moveSpeed: 40
     _moveDuration:
       value: 0.2
   _trigger: {fileID: -4591464868371161562}
   _damage: 1
-  _sphereCastRadius: 0.1
+  _sphereCastRadius: 0.2
   _layerMask:
     serializedVersion: 2
     m_Bits: 1024

@@ -1,17 +1,13 @@
 ﻿using Atomic.Elements;
 using Atomic.Entities;
 using UnityEngine;
-using UnityEngine.Serialization;
+using UnityEngine.Rendering;
+using Event = Atomic.Elements.Event;
 
 namespace Game
 {
     public class HandInstaller : GameEntityInstaller
     {
-        private readonly AttackInstaller _attackInstaller = new();
-        
-        [SerializeField] 
-        private TriggerEvents _trigger;
-        
         [SerializeField]
         private Cooldown _cooldown;
 
@@ -26,21 +22,24 @@ namespace Game
         
         public override void Install(IGameEntity hand)
         {
-           _attackInstaller.Install(hand);
+            hand.AddAttackRequest(new Request<Vector3>());
+            hand.AddAttackCommand(new Command<Vector3>());
+            hand.AddAttackStartedEvent(new Event());
+            hand.AddTransform(this.transform);
+            hand.AddAttackInProgress(new InlineValue<bool>(()=> _hitDelay.IsStarted()));
+            hand.AddBehaviour(new HandAttackBehaviour(_hitDelay));
+            
            _sphereCastInstaller.Install(hand);
 
-           hand.AddTrigger(_trigger);
            hand.AddDamage(new Variable<int>(_damage));
+           hand.AddPosition(new InlineValue<Vector3>(() => this.transform.position));
            
-           hand.AddBehaviour(new HandAttackDelay(_hitDelay));
-
            hand.GetAttackCommand()
                .AddCondition(_ => _cooldown.IsCompleted())
                .AddAction(_ => _cooldown.ResetTime())
-               .AddAction(_ => _hitDelay.Start());
-           
+               .AddAction(hand.ApplyHit);
+
            hand.WhenTick(_cooldown.Tick);
-           hand.WhenTick(_hitDelay.Tick);
         }
     }
 }

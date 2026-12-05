@@ -17,7 +17,6 @@ namespace Game
         public void Install(IGameEntity entity)
         {
             entity.AddMoveableTag();
-            
             entity.AddMoveDuration(_moveDuration);
             entity.AddMoveTime(new Variable<float>(-_moveDuration));
             entity.AddMoveSpeed(new Variable<float>(_moveSpeed));

@@ -7,14 +7,16 @@ namespace Game
 {
     public class BulletInstaller : GameEntityInstaller
     {
+        [Header("CORE==============================")]
         [SerializeField]
-        private Rigidbody _rigidbody;
+        private Transform _transform;
         
         [SerializeField] 
         private MoveInstaller _moveInstaller;
         
         [SerializeField] 
         private TriggerEvents _trigger;
+        [Header("====================================")]
         
         [Header("Damage")] 
         
@@ -34,9 +36,9 @@ namespace Game
         
         public override void Install(IGameEntity bullet)
         {
-            bullet.AddRigidbody(_rigidbody);
-            _moveInstaller.Install(bullet);
-            
+           _moveInstaller.Install(bullet);
+            bullet.AddTransform(_transform);
+            bullet.AddPosition(new InlineValue<Vector3>(() => bullet.GetTransform().position));
             bullet.AddLifeTime(_lifeTime);
             bullet.AddDamage(new Variable<int>(_damage));
             bullet.AddTrigger(_trigger);
@@ -46,9 +48,9 @@ namespace Game
 
             bullet.GetMoveCommand()
                 .AddAction(bullet.CheckHit)
-                .AddAction(bullet.MoveStep);
+                .AddAction(bullet.TransformMoveStep);
            
-            bullet.WhenFixedTick(_ => bullet.GetMoveRequest().Invoke(bullet.GetRigidbody().rotation * Vector3.forward));
+            bullet.WhenFixedTick(_ => bullet.GetMoveRequest().Invoke(bullet.GetTransform().rotation * Vector3.forward));
             
             bullet.AddBehaviour<BulletLifeTimeBehaviour>();
         }

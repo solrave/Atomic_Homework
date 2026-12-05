@@ -31,7 +31,7 @@ namespace Game.UI
                 var point = cameraRay.GetPoint(distance);
                 var lookDirection = point - _character.GetRigidbody().position;
                 lookDirection.y = 0;
-                _character.SetLookDirection(lookDirection.normalized);
+                _character.GetLookDirection().Value = lookDirection.normalized;
             }
         }
 
