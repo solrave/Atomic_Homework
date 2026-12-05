@@ -20,6 +20,7 @@ namespace Game.UI
             {
                 var lookDirection = new Vector3(_lookPad.Direction.x, 0, _lookPad.Direction.y);
                 _character.GetLookDirection().Value = lookDirection;
+                _character.GetWeapon().Value.GetAttackRequest().Invoke(lookDirection);
             }
         }
     }
