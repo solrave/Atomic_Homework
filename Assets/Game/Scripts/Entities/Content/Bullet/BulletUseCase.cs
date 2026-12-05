@@ -39,8 +39,8 @@ namespace Game
         {
             var damage = bullet.GetDamage().Value;
             targetEntity.GetTakeDamageRequest().Invoke(damage);
-            bullet.DelMoveableTag();
             bullet.GetLifeTime().Stop();
+            bullet.Disable();
             bullet.GetDespawnEvent().Invoke();
         }
     }

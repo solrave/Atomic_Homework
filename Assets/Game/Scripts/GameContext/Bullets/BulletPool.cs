@@ -8,23 +8,22 @@ namespace Game
     {
         private Subscription _subscription;
         
-        protected override void OnCreate(GameEntity entity)
+        protected override void OnCreate(GameEntity bullet)
         {
-            base.OnCreate(entity);
-            _subscription = entity.GetDespawnEvent().Subscribe(() => Return(entity));
+            base.OnCreate(bullet);
+            _subscription = bullet.GetDespawnEvent().Subscribe(() => Return(bullet));
         }
 
-        protected override void OnDispose(GameEntity entity)
+        protected override void OnDispose(GameEntity bullet)
         {
-            base.OnDispose(entity);
+            base.OnDispose(bullet);
             _subscription.Dispose();
         }
 
-        protected override void OnRent(GameEntity entity)
+        protected override void OnRent(GameEntity bullet)
         {
-            base.OnRent(entity);
-            entity.AddMoveableTag();
-            entity.GetLifeTime().Restart();
+            base.OnRent(bullet);
+            bullet.GetLifeTime().Restart();
         }
     }
 }

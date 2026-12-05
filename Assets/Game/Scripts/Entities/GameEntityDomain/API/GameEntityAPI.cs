@@ -24,7 +24,6 @@ namespace Game
 
 		///Tags
 		public static readonly int Player;
-		public static readonly int Moveable;
 		public static readonly int Damageable;
 		public static readonly int Alive;
 		public static readonly int Enemy;
@@ -74,7 +73,6 @@ namespace Game
 		{
 			//Tags
 			Player = NameToId(nameof(Player));
-			Moveable = NameToId(nameof(Moveable));
 			Damageable = NameToId(nameof(Damageable));
 			Alive = NameToId(nameof(Alive));
 			Enemy = NameToId(nameof(Enemy));
@@ -134,19 +132,6 @@ namespace Game
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static bool DelPlayerTag(this IGameEntity entity) => entity.DelTag(Player);
-
-		#endregion
-
-		#region Moveable
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool HasMoveableTag(this IGameEntity entity) => entity.HasTag(Moveable);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool AddMoveableTag(this IGameEntity entity) => entity.AddTag(Moveable);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool DelMoveableTag(this IGameEntity entity) => entity.DelTag(Moveable);
 
 		#endregion
 

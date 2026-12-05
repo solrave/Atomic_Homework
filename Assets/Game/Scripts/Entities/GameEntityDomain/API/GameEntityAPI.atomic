@@ -15,7 +15,6 @@ imports:
 
 tags:
     -Player
-    -Moveable
     -Damageable
     -Alive
     -Enemy
