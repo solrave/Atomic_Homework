@@ -1,7 +1,5 @@
 ﻿using Atomic.Elements;
-using Atomic.Entities;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 namespace Game
 {
@@ -27,7 +25,7 @@ namespace Game
             if (!obj.TryGetGameEntity(out var item)) return;
             if (!item.HasPickupTag()) return;
             
-            item.GetPickupRequest().Invoke(_character);
+            item.GetPickupCommand().Invoke(_character);
         }
     }
 }

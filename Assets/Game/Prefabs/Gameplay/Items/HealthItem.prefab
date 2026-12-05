@@ -205,7 +205,6 @@ GameObject:
   - component: {fileID: 3100126443347532207}
   - component: {fileID: 1322143951073860814}
   - component: {fileID: 1309541090851605987}
-  - component: {fileID: 3612839411863375220}
   - component: {fileID: 3284442900363280036}
   m_Layer: 11
   m_Name: HealthItem
@@ -291,20 +290,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1cc08149be16470cbf98aa8d02a926fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.HealthPickupInstaller
-  _trigger: {fileID: 3612839411863375220}
+  _trigger: {fileID: 0}
   _amount: 2
---- !u!114 &3612839411863375220
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5903764127141603557}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c11f7caf293d4158bfbb8855eade79be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Atomic.Elements::Atomic.Elements.TriggerEvents
 --- !u!114 &3284442900363280036
 MonoBehaviour:
   m_ObjectHideFlags: 0

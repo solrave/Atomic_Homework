@@ -173,7 +173,6 @@ GameObject:
   - component: {fileID: 4267398721809954443}
   - component: {fileID: 4507706674194550818}
   - component: {fileID: 5340088768723465745}
-  - component: {fileID: 7008755718767433219}
   - component: {fileID: 7222245115843212222}
   m_Layer: 11
   m_Name: AmmoItem
@@ -259,20 +258,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b1abc585a794ddca8caa53571f44cee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.AmmoItemInstaller
-  _trigger: {fileID: 7008755718767433219}
+  _trigger: {fileID: 0}
   _amount: 4
---- !u!114 &7008755718767433219
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3332313712654455240}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c11f7caf293d4158bfbb8855eade79be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Atomic.Elements::Atomic.Elements.TriggerEvents
 --- !u!114 &7222245115843212222
 MonoBehaviour:
   m_ObjectHideFlags: 0
