@@ -43,14 +43,8 @@ namespace Game
             bullet.AddLayerMask(_layerMask);
             bullet.AddDespawnEvent(new Event());
 
-            bullet.WhenTick( time=>
-            {
-                var direction = bullet.GetTransform().rotation * Vector3.forward;
-                bullet.CheckHit(direction, time);
-                bullet.TransformMoveStep(direction, time);
-            });
-            
             bullet.AddBehaviour<BulletLifeTimeBehaviour>();
+            bullet.AddBehaviour<BulletMoveBehaviour>();
         }
     }
 }

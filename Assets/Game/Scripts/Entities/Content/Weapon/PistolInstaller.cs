@@ -34,11 +34,11 @@ namespace Game
                .AddAction(_ => pistol.GetAmmo().Value--)
                .AddAction(_ => _cooldown.ResetTime())
                .AddAction(_ => pistol.GetAttackStartedEvent().Invoke())
-               .AddAction(look =>
+               .AddAction(_ =>
                {
                    var bullet = GameContext.Instance.GetBulletPool().Rent();
                    bullet.GetTransform().position = _firePoint.position;
-                   bullet.GetTransform().rotation = Quaternion.LookRotation(look).WithRandomSpread(_spreadAngle);
+                   bullet.GetTransform().rotation = Quaternion.LookRotation(_firePoint.forward).WithRandomSpread(_spreadAngle);
                });
            
            pistol.WhenTick(_cooldown.Tick);
