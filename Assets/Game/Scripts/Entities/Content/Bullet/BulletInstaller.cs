@@ -7,23 +7,20 @@ namespace Game
 {
     public class BulletInstaller : GameEntityInstaller
     {
-        [Header("CORE==============================")]
+        [Header("Core---------------------")] 
+        [SerializeField, Min(0)] 
+        private int _damage;
+
+        [SerializeField]
+        private float _speed;
+        
         [SerializeField]
         private Transform _transform;
         
         [SerializeField] 
-        private MoveInstaller _moveInstaller;
-        
-        [SerializeField] 
         private TriggerEvents _trigger;
-        [Header("====================================")]
         
-        [Header("Damage")] 
-        
-        [SerializeField, Min(0)] 
-        private int _damage;
-        
-        [Header("SphereCast")] 
+        [Header("SphereCast ------------------------")] 
         
         [SerializeField]
         private float _sphereCastRadius;
@@ -36,7 +33,7 @@ namespace Game
         
         public override void Install(IGameEntity bullet)
         {
-           _moveInstaller.Install(bullet);
+            bullet.AddMoveSpeed(new Variable<float>(_speed));
             bullet.AddTransform(_transform);
             bullet.AddPosition(new InlineValue<Vector3>(() => bullet.GetTransform().position));
             bullet.AddLifeTime(_lifeTime);
@@ -46,11 +43,12 @@ namespace Game
             bullet.AddLayerMask(_layerMask);
             bullet.AddDespawnEvent(new Event());
 
-            bullet.GetMoveCommand()
-                .AddAction(bullet.CheckHit)
-                .AddAction(bullet.TransformMoveStep);
-           
-            bullet.WhenFixedTick(_ => bullet.GetMoveRequest().Invoke(bullet.GetTransform().rotation * Vector3.forward));
+            bullet.WhenTick( time=>
+            {
+                var direction = bullet.GetTransform().rotation * Vector3.forward;
+                bullet.CheckHit(direction, time);
+                bullet.TransformMoveStep(direction, time);
+            });
             
             bullet.AddBehaviour<BulletLifeTimeBehaviour>();
         }

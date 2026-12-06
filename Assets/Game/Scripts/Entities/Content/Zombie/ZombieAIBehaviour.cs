@@ -24,9 +24,6 @@ namespace Game
             
             if (flatDirection.sqrMagnitude > _attackDistance * _attackDistance)
             {
-                if (zombie.GetWeapon().Value.GetAttackInProgress().Value) 
-                    return;
-                
                 zombie.GetMoveRequest().Invoke(flatDirection.normalized);
                 zombie.GetLookDirection().Value = flatDirection.normalized;
             }

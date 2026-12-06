@@ -133,6 +133,7 @@ MonoBehaviour:
       value: 0.2
   _trigger: {fileID: -4591464868371161562}
   _damage: 1
+  _speed: 35
   _sphereCastRadius: 0.2
   _layerMask:
     serializedVersion: 2

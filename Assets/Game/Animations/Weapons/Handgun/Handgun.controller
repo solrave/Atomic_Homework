@@ -255,7 +255,7 @@ AnimatorState:
   m_TimeParameterActive: 0
   m_Motion: {fileID: 0}
   m_Tag: 
-  m_SpeedParameter: 
+  m_SpeedParameter: AimX
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
