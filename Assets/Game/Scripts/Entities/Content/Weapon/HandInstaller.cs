@@ -27,6 +27,7 @@ namespace Game
             hand.AddAttackStartedEvent(new Event());
             hand.AddTransform(this.transform);
             hand.AddAttackInProgress(new InlineValue<bool>(()=> _hitDelay.IsStarted()));
+            
             hand.AddBehaviour(new HandAttackBehaviour(_hitDelay));
             
            _sphereCastInstaller.Install(hand);

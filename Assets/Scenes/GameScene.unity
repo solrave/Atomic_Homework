@@ -10969,6 +10969,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 803416448}
     m_Modifications:
+    - target: {fileID: 1160488039043802964, guid: 851e3fe164bba47c9ac1c74a9fc885ff, type: 3}
+      propertyPath: _healthInstaller._maxHealth
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 4361596233082998913, guid: 851e3fe164bba47c9ac1c74a9fc885ff, type: 3}
       propertyPath: m_LocalPosition.x
       value: -15.5
@@ -11264,6 +11268,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 4970139511800524, guid: 3acbaa4ef1e977d4b90f4db11f815b0d, type: 3}
   m_PrefabInstance: {fileID: 766708974}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &792252025 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7112523048471529541, guid: 25ded69825984498db7dacfedbed37a1, type: 3}
+  m_PrefabInstance: {fileID: 9048405937420967252}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &803416447
 GameObject:
@@ -11907,6 +11916,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 4531327130127798, guid: e26c904fc2ace3f478fb4b50f6340d53, type: 3}
   m_PrefabInstance: {fileID: 861569139}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &863619624 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 542312931861483368, guid: 25ded69825984498db7dacfedbed37a1, type: 3}
+  m_PrefabInstance: {fileID: 9048405937420967252}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &870007882 stripped
 GameObject:
@@ -17792,12 +17806,26 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3336850022616289553, guid: 25ded69825984498db7dacfedbed37a1, type: 3}
   m_PrefabInstance: {fileID: 9048405937420967252}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 792252025}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0c799fc34130ee14f9a930d5afbe8f86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.GameEntity
+--- !u!114 &1307980663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 792252025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caf44358b8b74bf59da5fcc88c078f89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.PistolViewInstaller
+  _fireEffect: {fileID: 863619624}
+  _audioSource: {fileID: 1383686861}
 --- !u!1001 &1308491281
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18375,6 +18403,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 2256463399437065293, guid: 8787bbdb5db9a45228c107cf0c94bcf5, type: 3}
   m_PrefabInstance: {fileID: 1380236735}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &1383686861 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 7196453617052720464, guid: 25ded69825984498db7dacfedbed37a1, type: 3}
+  m_PrefabInstance: {fileID: 9048405937420967252}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1386393436
 PrefabInstance:
@@ -28322,6 +28355,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 0.303
       objectReference: {fileID: 0}
+    - target: {fileID: 3336850022616289553, guid: 25ded69825984498db7dacfedbed37a1, type: 3}
+      propertyPath: sceneInstallers.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3336850022616289553, guid: 25ded69825984498db7dacfedbed37a1, type: 3}
+      propertyPath: 'sceneInstallers.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1307980663}
     - target: {fileID: 3578180279390331970, guid: 25ded69825984498db7dacfedbed37a1, type: 3}
       propertyPath: m_Name
       value: '[Character]'
@@ -28382,6 +28423,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7112523048471529541, guid: 25ded69825984498db7dacfedbed37a1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1307980663}
     - targetCorrespondingSourceObject: {fileID: 8477747485273215422, guid: 25ded69825984498db7dacfedbed37a1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 856706392}

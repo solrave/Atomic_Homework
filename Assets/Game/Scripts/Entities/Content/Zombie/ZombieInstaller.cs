@@ -48,6 +48,7 @@ namespace Game
             zombie.GetMoveCommand()
                 .AddCondition((_, _) => zombie.HasAliveTag())
                 .AddCondition((_, _) => !zombie.GetWeapon().Value.GetAttackInProgress().Value)
+                .AddCondition((_, _) => !zombie.GetHitStunned().Value)
                 .AddAction(zombie.MoveStep);
 
             zombie.GetAttackCommand()

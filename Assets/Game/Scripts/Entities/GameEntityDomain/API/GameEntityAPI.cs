@@ -47,6 +47,7 @@ namespace Game
 		public static readonly int TakeDamageRequest; // IRequest<float>
 		public static readonly int TakeDamageCommand; // ICommand<float>
 		public static readonly int Damage; // IVariable<int>
+		public static readonly int HitStunned; // IValue<bool>
 		public static readonly int AttackRequest; // IRequest<Vector3>
 		public static readonly int AttackCommand; // ICommand<Vector3>
 		public static readonly int AttackStartedEvent; // IEvent
@@ -64,9 +65,6 @@ namespace Game
 		public static readonly int AttackDistance; // Const<float>
 		public static readonly int PickupRequest; // IRequest<IGameEntity>
 		public static readonly int PickupCommand; // ICommand<IGameEntity>
-		public static readonly int PickupCondition; // AndExpression<IGameEntity>
-		public static readonly int PickupAction; // ICompositeAction<IGameEntity>
-		public static readonly int PickupEvent; // IEvent<IGameEntity>
 		public static readonly int Amount; // Const<int>
 
 		static GameEntityAPI()
@@ -96,6 +94,7 @@ namespace Game
 			TakeDamageRequest = NameToId(nameof(TakeDamageRequest));
 			TakeDamageCommand = NameToId(nameof(TakeDamageCommand));
 			Damage = NameToId(nameof(Damage));
+			HitStunned = NameToId(nameof(HitStunned));
 			AttackRequest = NameToId(nameof(AttackRequest));
 			AttackCommand = NameToId(nameof(AttackCommand));
 			AttackStartedEvent = NameToId(nameof(AttackStartedEvent));
@@ -113,9 +112,6 @@ namespace Game
 			AttackDistance = NameToId(nameof(AttackDistance));
 			PickupRequest = NameToId(nameof(PickupRequest));
 			PickupCommand = NameToId(nameof(PickupCommand));
-			PickupCondition = NameToId(nameof(PickupCondition));
-			PickupAction = NameToId(nameof(PickupAction));
-			PickupEvent = NameToId(nameof(PickupEvent));
 			Amount = NameToId(nameof(Amount));
 		}
 
@@ -564,6 +560,28 @@ namespace Game
 
 		#endregion
 
+		#region HitStunned
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static IValue<bool> GetHitStunned(this IGameEntity entity) => entity.GetValue<IValue<bool>>(HitStunned);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool TryGetHitStunned(this IGameEntity entity, out IValue<bool> value) => entity.TryGetValue(HitStunned, out value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void AddHitStunned(this IGameEntity entity, IValue<bool> value) => entity.AddValue(HitStunned, value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool HasHitStunned(this IGameEntity entity) => entity.HasValue(HitStunned);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool DelHitStunned(this IGameEntity entity) => entity.DelValue(HitStunned);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void SetHitStunned(this IGameEntity entity, IValue<bool> value) => entity.SetValue(HitStunned, value);
+
+		#endregion
+
 		#region AttackRequest
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -935,72 +953,6 @@ namespace Game
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void SetPickupCommand(this IGameEntity entity, ICommand<IGameEntity> value) => entity.SetValue(PickupCommand, value);
-
-		#endregion
-
-		#region PickupCondition
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static AndExpression<IGameEntity> GetPickupCondition(this IGameEntity entity) => entity.GetValue<AndExpression<IGameEntity>>(PickupCondition);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool TryGetPickupCondition(this IGameEntity entity, out AndExpression<IGameEntity> value) => entity.TryGetValue(PickupCondition, out value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void AddPickupCondition(this IGameEntity entity, AndExpression<IGameEntity> value) => entity.AddValue(PickupCondition, value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool HasPickupCondition(this IGameEntity entity) => entity.HasValue(PickupCondition);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool DelPickupCondition(this IGameEntity entity) => entity.DelValue(PickupCondition);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void SetPickupCondition(this IGameEntity entity, AndExpression<IGameEntity> value) => entity.SetValue(PickupCondition, value);
-
-		#endregion
-
-		#region PickupAction
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static ICompositeAction<IGameEntity> GetPickupAction(this IGameEntity entity) => entity.GetValue<ICompositeAction<IGameEntity>>(PickupAction);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool TryGetPickupAction(this IGameEntity entity, out ICompositeAction<IGameEntity> value) => entity.TryGetValue(PickupAction, out value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void AddPickupAction(this IGameEntity entity, ICompositeAction<IGameEntity> value) => entity.AddValue(PickupAction, value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool HasPickupAction(this IGameEntity entity) => entity.HasValue(PickupAction);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool DelPickupAction(this IGameEntity entity) => entity.DelValue(PickupAction);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void SetPickupAction(this IGameEntity entity, ICompositeAction<IGameEntity> value) => entity.SetValue(PickupAction, value);
-
-		#endregion
-
-		#region PickupEvent
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static IEvent<IGameEntity> GetPickupEvent(this IGameEntity entity) => entity.GetValue<IEvent<IGameEntity>>(PickupEvent);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool TryGetPickupEvent(this IGameEntity entity, out IEvent<IGameEntity> value) => entity.TryGetValue(PickupEvent, out value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void AddPickupEvent(this IGameEntity entity, IEvent<IGameEntity> value) => entity.AddValue(PickupEvent, value);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool HasPickupEvent(this IGameEntity entity) => entity.HasValue(PickupEvent);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static bool DelPickupEvent(this IGameEntity entity) => entity.DelValue(PickupEvent);
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static void SetPickupEvent(this IGameEntity entity, IEvent<IGameEntity> value) => entity.SetValue(PickupEvent, value);
 
 		#endregion
 
