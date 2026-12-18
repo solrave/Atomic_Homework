@@ -19,12 +19,14 @@ namespace Game
             entity.AddMoveDuration(_moveDuration);
             entity.AddMoveTime(new Variable<float>(-_moveDuration));
             entity.AddMoveSpeed(new Variable<float>(_moveSpeed));
+            entity.AddSpeedMultiplier(new FloatMulExpression());
             
             entity.AddMoveRequest(new Request<Vector3>());
             entity.AddMoveCommand(new Command<Vector3, float>());
             entity.GetMoveCommand()
                 .AddCondition((moveDirection, _) => moveDirection != Vector3.zero)
                 .AddAction((_, _) => entity.GetMoveTime().Value = Time.time);
+            
             entity.AddBehaviour<MoveBehaviour>();
         }
     }

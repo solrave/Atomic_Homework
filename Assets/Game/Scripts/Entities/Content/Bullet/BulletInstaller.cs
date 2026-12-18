@@ -17,9 +17,6 @@ namespace Game
         [SerializeField]
         private Transform _transform;
         
-        [SerializeField] 
-        private TriggerEvents _trigger;
-        
         [Header("SphereCast ------------------------")] 
         
         [SerializeField]
@@ -38,7 +35,6 @@ namespace Game
             bullet.AddPosition(new InlineValue<Vector3>(() => bullet.GetTransform().position));
             bullet.AddLifeTime(_lifeTime);
             bullet.AddDamage(new Variable<int>(_damage));
-            bullet.AddTrigger(_trigger);
             bullet.AddSphereCastRadius(_sphereCastRadius);
             bullet.AddLayerMask(_layerMask);
             bullet.AddDespawnEvent(new Event());

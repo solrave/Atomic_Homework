@@ -35,9 +35,7 @@ namespace Game
            character.AddRigidbody(_rigidbody);
            character.AddPosition(new InlineValue<Vector3>(() => character.GetRigidbody().position));
            character.AddTrigger(_pickupTrigger);
-           character.AddSpeedMultiplier(new FloatMulExpression());
            character.AddEffects(new ReactiveList<Effect>());
-           character.AddBehaviour<EffectRunner>();
            _attackInstaller.Install(character);
            
            character.AddWeapon(new Variable<IGameEntity>(_weapon));
@@ -50,10 +48,9 @@ namespace Game
            
            character.AddAttackStartedEvent(new Event());
            
-           
            character.GetMoveCommand()
                .AddCondition((_, _) => character.HasAliveTag())
-               .AddAction(character.MoveStep);
+               .AddAction(character.RigidbodyMoveStep);
            
            character.GetAttackCommand()
                .AddCondition((_) => character.HasAliveTag())
@@ -61,8 +58,9 @@ namespace Game
                .AddAction(_ => character.GetAttackStartedEvent().Invoke());
            
            character.AddBehaviour<CharacterFeetAnimBehaviour>();
-           character.AddBehaviour<PickupBehaviour>();
+           character.AddBehaviour<CharacterPickupBehaviour>();
            character.AddBehaviour<AttackBehaviour>();
+           character.AddBehaviour<EffectRunner>();
         }
     }
 }

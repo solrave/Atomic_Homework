@@ -1,29 +1,17 @@
-﻿using Atomic.Entities;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Game
 {
     public static class MoveUseCase
     {
-        public static void MoveStep(this IGameEntity entity, Vector3 direction, float deltaTime)
+        public static void RigidbodyMoveStep(this IGameEntity entity, Vector3 direction, float deltaTime)
         {
-            if (entity.HasPlayerTag())
-            {
-                entity.RigidbodyMoveStep(direction, entity.GetRigidbody(),
-                    entity.GetMoveSpeed().Value * entity.GetSpeedMultiplier().Value, deltaTime);
-            }
-            else
-            {
-                entity.RigidbodyMoveStep(direction, entity.GetRigidbody(),
-                    entity.GetMoveSpeed().Value, deltaTime);
-            }
-        }
-        
-        public static void RigidbodyMoveStep(this IGameEntity entity, Vector3 direction,
-            Rigidbody body, float speed, float deltaTime)
-        {
+            var speed = entity.GetMoveSpeed().Value;
+            var speedMultiplier = entity.GetSpeedMultiplier().Value;
+            var body = entity.GetRigidbody();
+            
             body.MovePosition
-                    (body.position + direction * (speed * deltaTime));
+                (body.position + direction * (speed * speedMultiplier * deltaTime));
         }
 
         public static bool IsMoving(this IGameEntity entity)

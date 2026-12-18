@@ -17,9 +17,9 @@ namespace Game
             {
                 var effect = _effects[i];
                 effect.Update(deltaTime);
-                
+
                 if (effect.IsCompleted)
-                    _effects.Remove(effect);
+                    entity.DiscardEffect(effect);
             }
         }
     }

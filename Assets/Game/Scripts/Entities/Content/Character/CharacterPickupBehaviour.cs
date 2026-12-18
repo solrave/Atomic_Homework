@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game
 {
-    public class PickupBehaviour : IGameEntityInit, IGameEntityDispose
+    public class CharacterPickupBehaviour : IGameEntityInit, IGameEntityDispose
     {
         private IGameEntity _character;
         private TriggerEvents _trigger;
