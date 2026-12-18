@@ -23,9 +23,9 @@ namespace Game.UI
             ui.AddHealthView(_healthView);
             ui.AddScoreView(_scoreView);
             ui.AddAmmoView(_ammoView);
-            ui.AddBehaviour<ScoreViewPresenter>();
-            ui.AddBehaviour<AmmoViewPresenter>();
-            ui.AddBehaviour<HealthViewPresenter>();
+            ui.AddBehaviour<ScorePresenter>();
+            ui.AddBehaviour<AmmoPresenter>();
+            ui.AddBehaviour<HealthPresenter>();
             ui.AddBehaviour<DamageLevelPresenter>();
         }
     }

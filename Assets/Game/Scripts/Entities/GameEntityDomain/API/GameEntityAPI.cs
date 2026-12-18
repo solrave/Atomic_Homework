@@ -31,6 +31,8 @@ namespace Game
 
 		///Values
 		public static readonly int Animator; // Animator
+		public static readonly int Effects; // IReactiveList<Effect>
+		public static readonly int EffectRunner; // EffectRunner
 		public static readonly int MoveRequest; // IRequest<Vector3>
 		public static readonly int MoveCommand; // ICommand<Vector3,float>
 		public static readonly int LookDirection; // IVariable<Vector3>
@@ -39,6 +41,7 @@ namespace Game
 		public static readonly int Rigidbody; // Rigidbody
 		public static readonly int Transform; // Transform
 		public static readonly int Position; // IValue<Vector3>
+		public static readonly int SpeedMultiplier; // IExpression<float>
 		public static readonly int MoveDuration; // Const<float>
 		public static readonly int MoveTime; // IVariable<float>
 		public static readonly int CurrentHealth; // IReactiveVariable<float>
@@ -54,6 +57,7 @@ namespace Game
 		public static readonly int AttackInProgress; // IValue<bool>
 		public static readonly int Weapon; // IVariable<IGameEntity>
 		public static readonly int Ammo; // IReactiveVariable<float>
+		public static readonly int HitDelay; // DownTimer
 		public static readonly int LifeTime; // DownTimer
 		public static readonly int Trigger; // TriggerEvents
 		public static readonly int DespawnEvent; // IEvent
@@ -78,6 +82,8 @@ namespace Game
 
 			//Values
 			Animator = NameToId(nameof(Animator));
+			Effects = NameToId(nameof(Effects));
+			EffectRunner = NameToId(nameof(EffectRunner));
 			MoveRequest = NameToId(nameof(MoveRequest));
 			MoveCommand = NameToId(nameof(MoveCommand));
 			LookDirection = NameToId(nameof(LookDirection));
@@ -86,6 +92,7 @@ namespace Game
 			Rigidbody = NameToId(nameof(Rigidbody));
 			Transform = NameToId(nameof(Transform));
 			Position = NameToId(nameof(Position));
+			SpeedMultiplier = NameToId(nameof(SpeedMultiplier));
 			MoveDuration = NameToId(nameof(MoveDuration));
 			MoveTime = NameToId(nameof(MoveTime));
 			CurrentHealth = NameToId(nameof(CurrentHealth));
@@ -101,6 +108,7 @@ namespace Game
 			AttackInProgress = NameToId(nameof(AttackInProgress));
 			Weapon = NameToId(nameof(Weapon));
 			Ammo = NameToId(nameof(Ammo));
+			HitDelay = NameToId(nameof(HitDelay));
 			LifeTime = NameToId(nameof(LifeTime));
 			Trigger = NameToId(nameof(Trigger));
 			DespawnEvent = NameToId(nameof(DespawnEvent));
@@ -205,6 +213,50 @@ namespace Game
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void SetAnimator(this IGameEntity entity, Animator value) => entity.SetValue(Animator, value);
+
+		#endregion
+
+		#region Effects
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static IReactiveList<Effect> GetEffects(this IGameEntity entity) => entity.GetValue<IReactiveList<Effect>>(Effects);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool TryGetEffects(this IGameEntity entity, out IReactiveList<Effect> value) => entity.TryGetValue(Effects, out value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void AddEffects(this IGameEntity entity, IReactiveList<Effect> value) => entity.AddValue(Effects, value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool HasEffects(this IGameEntity entity) => entity.HasValue(Effects);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool DelEffects(this IGameEntity entity) => entity.DelValue(Effects);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void SetEffects(this IGameEntity entity, IReactiveList<Effect> value) => entity.SetValue(Effects, value);
+
+		#endregion
+
+		#region EffectRunner
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static EffectRunner GetEffectRunner(this IGameEntity entity) => entity.GetValue<EffectRunner>(EffectRunner);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool TryGetEffectRunner(this IGameEntity entity, out EffectRunner value) => entity.TryGetValue(EffectRunner, out value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void AddEffectRunner(this IGameEntity entity, EffectRunner value) => entity.AddValue(EffectRunner, value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool HasEffectRunner(this IGameEntity entity) => entity.HasValue(EffectRunner);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool DelEffectRunner(this IGameEntity entity) => entity.DelValue(EffectRunner);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void SetEffectRunner(this IGameEntity entity, EffectRunner value) => entity.SetValue(EffectRunner, value);
 
 		#endregion
 
@@ -381,6 +433,28 @@ namespace Game
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void SetPosition(this IGameEntity entity, IValue<Vector3> value) => entity.SetValue(Position, value);
+
+		#endregion
+
+		#region SpeedMultiplier
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static IExpression<float> GetSpeedMultiplier(this IGameEntity entity) => entity.GetValue<IExpression<float>>(SpeedMultiplier);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool TryGetSpeedMultiplier(this IGameEntity entity, out IExpression<float> value) => entity.TryGetValue(SpeedMultiplier, out value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void AddSpeedMultiplier(this IGameEntity entity, IExpression<float> value) => entity.AddValue(SpeedMultiplier, value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool HasSpeedMultiplier(this IGameEntity entity) => entity.HasValue(SpeedMultiplier);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool DelSpeedMultiplier(this IGameEntity entity) => entity.DelValue(SpeedMultiplier);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void SetSpeedMultiplier(this IGameEntity entity, IExpression<float> value) => entity.SetValue(SpeedMultiplier, value);
 
 		#endregion
 
@@ -711,6 +785,28 @@ namespace Game
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void SetAmmo(this IGameEntity entity, IReactiveVariable<float> value) => entity.SetValue(Ammo, value);
+
+		#endregion
+
+		#region HitDelay
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static DownTimer GetHitDelay(this IGameEntity entity) => entity.GetValue<DownTimer>(HitDelay);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool TryGetHitDelay(this IGameEntity entity, out DownTimer value) => entity.TryGetValue(HitDelay, out value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void AddHitDelay(this IGameEntity entity, DownTimer value) => entity.AddValue(HitDelay, value);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool HasHitDelay(this IGameEntity entity) => entity.HasValue(HitDelay);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static bool DelHitDelay(this IGameEntity entity) => entity.DelValue(HitDelay);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void SetHitDelay(this IGameEntity entity, DownTimer value) => entity.SetValue(HitDelay, value);
 
 		#endregion
 

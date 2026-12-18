@@ -7,8 +7,16 @@ namespace Game
     {
         public static void MoveStep(this IGameEntity entity, Vector3 direction, float deltaTime)
         {
-            entity.RigidbodyMoveStep(direction, entity.GetRigidbody(),
-                entity.GetMoveSpeed().Value, deltaTime);
+            if (entity.HasPlayerTag())
+            {
+                entity.RigidbodyMoveStep(direction, entity.GetRigidbody(),
+                    entity.GetMoveSpeed().Value * entity.GetSpeedMultiplier().Value, deltaTime);
+            }
+            else
+            {
+                entity.RigidbodyMoveStep(direction, entity.GetRigidbody(),
+                    entity.GetMoveSpeed().Value, deltaTime);
+            }
         }
         
         public static void RigidbodyMoveStep(this IGameEntity entity, Vector3 direction,

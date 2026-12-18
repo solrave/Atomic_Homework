@@ -26,20 +26,13 @@ namespace Game
            _attackInstaller.Install(pistol);
 
            pistol.AddAmmo(new ReactiveVariable<float>(_ammo));
-           pistol.AddAttackStartedEvent(new Event());
 
            pistol.GetAttackCommand()
                .AddCondition(_ => pistol.GetAmmo().Value > 0)
                .AddCondition(_ => _cooldown.IsCompleted())
                .AddAction(_ => pistol.GetAmmo().Value--)
                .AddAction(_ => _cooldown.ResetTime())
-               .AddAction(_ => pistol.GetAttackStartedEvent().Invoke())
-               .AddAction(_ =>
-               {
-                   var bullet = GameContext.Instance.GetBulletPool().Rent();
-                   bullet.GetTransform().position = _firePoint.position;
-                   bullet.GetTransform().rotation = Quaternion.LookRotation(_firePoint.forward).WithRandomSpread(_spreadAngle);
-               });
+               .AddAction(_ => BulletUseCase.SpawnBullet(_firePoint,_spreadAngle));
            
            pistol.WhenTick(_cooldown.Tick);
         }

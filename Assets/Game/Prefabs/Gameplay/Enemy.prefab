@@ -1738,6 +1738,9 @@ MonoBehaviour:
     _hitCollider: {fileID: 1842272872912051803}
   _attackDistance: 1
   _weapon: {fileID: 8335548358875968425}
+  _cooldown:
+    _duration: 1
+    _time: 0
 --- !u!114 &951191633192357580
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2832,9 +2835,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29159629b48b40f99df247dd18c949bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.HandInstaller
-  _cooldown:
-    _duration: 0.8
-    _time: 0
   _hitDelay:
     duration: 0.6
   _damage: 1

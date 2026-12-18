@@ -6,9 +6,6 @@ namespace Game
 {
     public class ItemInstaller : GameEntityInstaller
     {
-        [SerializeField] 
-        private TriggerEvents _trigger;
-        
         [Header("Amount")]
         [SerializeField] 
         private int _amount;
@@ -20,7 +17,6 @@ namespace Game
             item.AddPickupTag();
             item.AddAmount(_amount);
             
-            //item.AddPickupRequest(new Request<IGameEntity>());
             item.AddPickupCommand(new Command<IGameEntity>());
             
             item.GetPickupCommand().Subscribe(_ 

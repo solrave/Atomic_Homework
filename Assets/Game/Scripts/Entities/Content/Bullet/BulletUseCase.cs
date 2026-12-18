@@ -4,6 +4,13 @@ namespace Game
 {
     public static class BulletUseCase
     {
+        public static void SpawnBullet(Transform firePoint, float spreadAngle)
+        {
+            var bullet = GameContext.Instance.GetBulletPool().Rent();
+            bullet.GetTransform().position = firePoint.position;
+            bullet.GetTransform().rotation = Quaternion.LookRotation(firePoint.forward).WithRandomSpread(spreadAngle);
+        }
+        
         public static void CheckHit(this IGameEntity bullet, Vector3 direction, float deltaTime)
         {
             if (HitReceived(bullet, direction, deltaTime, out IGameEntity target))

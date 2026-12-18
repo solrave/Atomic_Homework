@@ -7,9 +7,7 @@
             base.Install(ammo);
 
             ammo.GetPickupCommand()
-                .AddCondition(player => player.GetWeapon().Value.HasAmmo());
-            
-            ammo.GetPickupCommand()
+                .AddCondition(player => player.GetWeapon().Value.HasAmmo())
                 .AddAction(player => player.PickAmmo(ammo.GetAmount()));
         }
     }

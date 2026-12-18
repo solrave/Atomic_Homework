@@ -6,9 +6,8 @@
         {
             base.Install(health);
 
-            health.GetPickupCommand().AddCondition(player => player.CanHeal());
-            
             health.GetPickupCommand()
+                .AddCondition(player => player.CanHeal())
                 .AddAction(player => player.PickHealth(health.GetAmount()));
         }
     }

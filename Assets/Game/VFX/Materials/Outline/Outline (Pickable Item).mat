@@ -38,18 +38,14 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Color_Frequency: 0.5
-    - _Frequency: 0.7
+    - _Frequency: 0.5
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Scale: 1.1
-    - _Scale_Amplitude: 0.05
-    - _Scale_Base: 1.1
-    - _Scale_Frequency: 0.75
+    - _Scale_Amplitude: 0.25
+    - _Scale_Base: 1
     m_Colors:
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _Color_End: {r: 1, g: 0.9029412, b: 0.25, a: 1}
-    - _Color_Start: {r: 0.5, g: 0.5, b: 0.5, a: 0.5019608}
+    - _Color_End: {r: 1, g: 0.8691486, b: 0, a: 1}
+    - _Color_Start: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &7143717509211296764

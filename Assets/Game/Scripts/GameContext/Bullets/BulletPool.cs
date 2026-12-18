@@ -1,4 +1,4 @@
-﻿using System;
+﻿using System.Collections.Generic;
 using Atomic.Elements;
 using Atomic.Entities;
 
@@ -6,18 +6,21 @@ namespace Game
 {
     public class BulletPool : SceneEntityPool<GameEntity>
     {
-        private Subscription _subscription;
+        private Dictionary<GameEntity, Subscription> _subscriptions = new();
         
         protected override void OnCreate(GameEntity bullet)
         {
             base.OnCreate(bullet);
-            _subscription = bullet.GetDespawnEvent().Subscribe(() => Return(bullet));
+            var subscription = bullet.GetDespawnEvent().Subscribe(() => Return(bullet));
+            _subscriptions.Add(bullet,subscription);
         }
 
         protected override void OnDispose(GameEntity bullet)
         {
             base.OnDispose(bullet);
-            _subscription.Dispose();
+            
+            if (_subscriptions.Remove(bullet, out var subscription))
+                subscription.Dispose();
         }
 
         protected override void OnRent(GameEntity bullet)

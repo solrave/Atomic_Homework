@@ -1,6 +1,7 @@
 ﻿using Atomic.Elements;
 using Atomic.Entities;
 using UnityEngine;
+using Event = Atomic.Elements.Event;
 
 namespace Game
 {
@@ -25,6 +26,9 @@ namespace Game
         
         [SerializeField]
         private GameEntity _weapon;
+
+        [SerializeField] 
+        private Cooldown _cooldown;
         
         private readonly AttackInstaller _attackInstaller = new();
         
@@ -45,18 +49,26 @@ namespace Game
             _healthInstaller.Install(zombie);
             _attackInstaller.Install(zombie);
             
+            zombie.AddAttackInProgress(new InlineValue<bool>(()
+                =>zombie.GetWeapon().Value.GetHitDelay().IsStarted()));
+            zombie.AddAttackStartedEvent(new Event());
+            
             zombie.GetMoveCommand()
                 .AddCondition((_, _) => zombie.HasAliveTag())
-                .AddCondition((_, _) => !zombie.GetWeapon().Value.GetAttackInProgress().Value)
+                .AddCondition((_, _) => !zombie.GetAttackInProgress().Value)
                 .AddCondition((_, _) => !zombie.GetHitStunned().Value)
                 .AddAction(zombie.MoveStep);
 
             zombie.GetAttackCommand()
                 .AddCondition(_ => zombie.HasAliveTag())
-                .AddAction(direction 
-                    => zombie.GetWeapon().Value.GetAttackRequest().Invoke(direction));
+                .AddCondition(_ => _cooldown.IsCompleted())
+                .AddAction(direction
+                    => zombie.GetWeapon().Value.GetAttackRequest().Invoke(direction))
+                .AddAction(_ => zombie.GetAttackStartedEvent().Invoke())
+                .AddAction(_ => _cooldown.ResetTime());
             
             zombie.AddBehaviour<ZombieAIBehaviour>();
+            zombie.WhenTick(_cooldown.Tick);
         }
     }
 }

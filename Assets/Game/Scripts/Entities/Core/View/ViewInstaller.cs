@@ -29,8 +29,7 @@ namespace Game
                 .AddTo(_disposables);
             
             entity.GetWeapon().Value.WhenInit(()
-                => entity.GetWeapon().Value
-                    .GetAttackStartedEvent()
+                => entity.GetAttackStartedEvent()
                     .Subscribe(() => entity.GetAnimator().SetTrigger(Attack)))
                 .AddTo(_disposables);
             

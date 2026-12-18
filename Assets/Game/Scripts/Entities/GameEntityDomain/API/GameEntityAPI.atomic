@@ -24,6 +24,10 @@ values:
 # Animator
     -Animator : Animator
     
+# Effects
+    -Effects : IReactiveList<Effect>
+    -EffectRunner : EffectRunner
+    
 # Movement
     -MoveRequest : IRequest<Vector3>
     -MoveCommand : ICommand<Vector3, float>
@@ -34,6 +38,7 @@ values:
     -Rigidbody : Rigidbody
     -Transform : Transform
     -Position : IValue<Vector3>
+    -SpeedMultiplier : IExpression<float>
     
 # IsMoving
      -MoveDuration : Const<float>
@@ -62,6 +67,7 @@ values:
 # Weapon
     -Weapon : IVariable<IGameEntity>
     -Ammo : IReactiveVariable<float>
+    -HitDelay : DownTimer
     
 # Bullet
     -LifeTime : DownTimer
