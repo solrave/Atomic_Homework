@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game
 {
-    [CreateAssetMenu(fileName = "SpeedBooster", menuName = "Game/Effects/new SpeedBooster")]
+    [CreateAssetMenu(fileName = "SpeedBooster", menuName = "Game/Effects/new SpeedBoosterConfig")]
     public sealed class SpeedBoosterConfig : EffectConfig
     {
         [field: SerializeField]

@@ -48,7 +48,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1236225371017285144
 Transform:
   m_ObjectHideFlags: 0
@@ -171,11 +171,9 @@ GameObject:
   m_Component:
   - component: {fileID: 6979400397003836636}
   - component: {fileID: 4267398721809954443}
-  - component: {fileID: 4507706674194550818}
-  - component: {fileID: 5340088768723465745}
-  - component: {fileID: 7222245115843212222}
+  - component: {fileID: 3754589784036493928}
   m_Layer: 11
-  m_Name: AmmoItem
+  m_Name: AmmoPickup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -220,7 +218,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.48086452, y: 0.5, z: 0.6702087}
   m_Center: {x: -0.035928726, y: 0.25, z: 0.053168178}
---- !u!114 &4507706674194550818
+--- !u!114 &3754589784036493928
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -229,51 +227,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 3332313712654455240}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0c799fc34130ee14f9a930d5afbe8f86, type: 3}
+  m_Script: {fileID: 11500000, guid: ee942ef0a64a20e44afe9ae228a99951, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.GameEntity
-  useUnityLifecycle: 1
-  disposeValues: 1
-  installOnAwake: 1
-  uninstallOnDestroy: 1
-  scriptableInstallers: []
-  sceneInstallers:
-  - {fileID: 5340088768723465745}
-  - {fileID: 7222245115843212222}
-  onlySelectedGizmos: 0
-  onlyEditModeGizmos: 0
-  autoCompile: 0
-  initialTagCapacity: 1
-  initialValueCapacity: 1
-  initialBehaviourCapacity: 0
---- !u!114 &5340088768723465745
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3332313712654455240}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b1abc585a794ddca8caa53571f44cee, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.AmmoItemInstaller
-  _trigger: {fileID: 0}
-  _amount: 4
---- !u!114 &7222245115843212222
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3332313712654455240}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2fcf5cf0d479428194b3ab4968b85480, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.ItemView
+  m_EditorClassIdentifier: Assembly-CSharp::Game.EffectPickup
+  _config: {fileID: 11400000, guid: 7bcc3e2cfe6cef840a093ddff8986dd0, type: 2}
+  _collider: {fileID: 4267398721809954443}
+  _view: {fileID: 2349997754461001400}
   _vfx: {fileID: 4254272687195834861}
-  _sfx: {fileID: 411501554367385950}
+  _sound: {fileID: 8300000, guid: 1d470785c1bc647bba845d6a62236228, type: 3}
 --- !u!1 &7655232285111366949
 GameObject:
   m_ObjectHideFlags: 0

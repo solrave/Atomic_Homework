@@ -9,10 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae253621a70a41528714e19e5add2542, type: 3}
-  m_Name: SpeedBooster
-  m_EditorClassIdentifier: Assembly-CSharp::Game.SpeedBoosterConfig
+  m_Script: {fileID: 11500000, guid: e4a6e143455e4558941bf5a9f2f2c60f, type: 3}
+  m_Name: HealthPickupConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Effects.HealthPickup.HealthPickupConfig
   <Duration>k__BackingField:
-    value: 2
-  <SpeedRate>k__BackingField:
-    value: 1.2
+    value: 0
+  <HealthAmount>k__BackingField:
+    value: 3

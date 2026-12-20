@@ -22,10 +22,10 @@ namespace Game
 
         private void OnTriggered(Collider obj)
         {
-            if (!obj.TryGetGameEntity(out var item)) return;
-            if (!item.HasPickupTag()) return;
+            if (!obj.TryGetComponent<IPickup>(out var pickup)) 
+                return;
             
-            item.GetPickupCommand().Invoke(_character);
+            pickup.TryPickup(_character);
         }
     }
 }

@@ -7,7 +7,6 @@ namespace Game
     {
         private IGameEntity _target;
         private Const<float> _speedRate;
-        private IList<float> _myList;
         
         public SpeedBoosterEffect(SpeedBoosterConfig config, IGameEntity target) : base(config)
         {
